@@ -381,6 +381,28 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     label: "Day 6: best birthday reminder apps post",
     run: day6BestAppsPost,
   },
+  {
+    // The leftover draft the Day 6 step moved aside; the team confirmed it is
+    // not needed. Only a draft at exactly this slug is removed, and a revision
+    // is saved first so it can still be restored.
+    id: "plan-day6-delete-leftover-draft",
+    label: "Day 6: delete leftover best-apps draft",
+    run: async () => {
+      const slug = "best-birthday-reminder-apps-draft-34fd70";
+      const draft = await Post.findOne({ slug, status: "draft" }).lean();
+      if (!draft) {
+        console.log(`  · /blog/${slug}: no draft there; nothing to delete`);
+        return 0;
+      }
+      report("Leftover draft", [`Delete draft /blog/${slug}`]);
+      if (APPLY) {
+        await ContentRevisionModel.create({ entityType: "post", entityId: String(draft._id), snapshot: draft, savedBy: EDITOR });
+        await AuditLogModel.create({ action: "delete", entityType: "post", entityId: String(draft._id), summary: "30-day plan Day 6: leftover draft deleted", editor: EDITOR });
+        await Post.deleteOne({ _id: draft._id, status: "draft" });
+      }
+      return 1;
+    },
+  },
 ];
 
 async function main(): Promise<void> {
