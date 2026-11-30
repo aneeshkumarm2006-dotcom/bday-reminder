@@ -256,10 +256,25 @@ async function day6BestAppsPost(): Promise<number> {
     (await Post.findOne({ slug: DAY6_OLD_SLUG }).lean()) ??
     (await Post.findOne({ slug: DAY6_NEW_SLUG }).lean());
   if (!post) throw new Error(`Day 6: no post at /blog/${DAY6_OLD_SLUG} or /blog/${DAY6_NEW_SLUG}`);
-  const clash = await Post.findOne({ slug: DAY6_NEW_SLUG, _id: { $ne: post._id } }).lean();
-  if (clash) throw new Error(`Day 6: another post already uses /blog/${DAY6_NEW_SLUG}`);
-
   const changes: string[] = [];
+
+  // A draft left at the short URL (it 404s, so nobody can see it) moves aside
+  // to its own slug instead of blocking the move. Nothing is deleted, and a
+  // revision is recorded so it can be restored from /seoteam. A published post
+  // there is a real conflict, so that still stops the step.
+  const clash = await Post.findOne({ slug: DAY6_NEW_SLUG, _id: { $ne: post._id } }).lean();
+  if (clash) {
+    if (clash.status !== "draft") {
+      throw new Error(`Day 6: a ${clash.status} post already uses /blog/${DAY6_NEW_SLUG}`);
+    }
+    const asideSlug = `${DAY6_NEW_SLUG}-draft-${String(clash._id).slice(-6)}`;
+    changes.push(`Draft at ${DAY6_NEW_PATH} moved aside to /blog/${asideSlug}`);
+    if (APPLY) {
+      await record("post", String(clash._id), clash, `30-day plan Day 6: draft moved off ${DAY6_NEW_PATH}`);
+      await Post.updateOne({ _id: clash._id }, { $set: { slug: asideSlug } });
+    }
+  }
+
   const { next, changes: postChanges } = migrateDay6Post(post);
   changes.push(...postChanges);
   if (post.slug !== DAY6_NEW_SLUG) changes.unshift(`URL: /blog/${post.slug} -> ${DAY6_NEW_PATH}`);
