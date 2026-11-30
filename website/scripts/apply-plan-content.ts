@@ -47,6 +47,12 @@ import {
   migrateDay6Post,
   relinkToNewPath,
 } from "../lib/content/migrations/plan-day6";
+import {
+  COUNTDOWN_OLD_BLOG_PATH,
+  COUNTDOWN_OLD_BLOG_SLUG,
+  COUNTDOWN_PATH,
+} from "../lib/content/birthday-countdown-page";
+import { addCountdownToFooter, relinkToCountdown } from "../lib/content/migrations/plan-day7";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
 import { DAY3_SLUG, migrateDay3PageContent } from "../lib/content/migrations/plan-day3";
@@ -55,6 +61,7 @@ import {
   AuditLogModel,
   ContentRevisionModel,
   LandingContentModel,
+  NavigationConfigModel,
   PageMetaModel,
   RedirectModel,
   SINGLETON,
@@ -328,6 +335,88 @@ async function day6BestAppsPost(): Promise<number> {
   return total;
 }
 
+/**
+ * Day 7: the new /birthday-countdown tool replaces the old countdown guide.
+ * next.config.ts already 301s the guide's URL; this tidies what's in Mongo so
+ * nothing still advertises or chains through it. The post is unpublished (set
+ * back to draft, with a revision first), not deleted, so it leaves the sitemap
+ * and blog index but can be restored from /seoteam.
+ */
+async function day7BirthdayCountdown(): Promise<number> {
+  let total = 0;
+
+  const post = await Post.findOne({ slug: COUNTDOWN_OLD_BLOG_SLUG }).lean();
+  if (!post) {
+    console.log(`  · ${COUNTDOWN_OLD_BLOG_PATH}: no post there; nothing to unpublish`);
+  } else if (post.status === "published") {
+    report("Old countdown guide", [`Unpublish ${COUNTDOWN_OLD_BLOG_PATH} (it 301s to ${COUNTDOWN_PATH})`]);
+    total += 1;
+    if (APPLY) {
+      await record("post", String(post._id), post, "30-day plan Day 7: countdown guide unpublished, URL 301s to /birthday-countdown");
+      await Post.updateOne({ _id: post._id }, { $set: { status: "draft" } });
+    }
+  } else {
+    console.log(`  · ${COUNTDOWN_OLD_BLOG_PATH}: already a draft`);
+  }
+
+  // Fallback rule beside next.config.ts, and nothing chains through the old URL.
+  const redirectChanges: string[] = [];
+  const existing = await RedirectModel.findOne({ from: COUNTDOWN_OLD_BLOG_PATH }).lean();
+  if (!existing || existing.to !== COUNTDOWN_PATH || existing.type !== 301 || !existing.enabled) {
+    redirectChanges.push(`301 ${COUNTDOWN_OLD_BLOG_PATH} -> ${COUNTDOWN_PATH}`);
+  }
+  const chained = await RedirectModel.find({ to: COUNTDOWN_OLD_BLOG_PATH }).lean();
+  for (const r of chained) redirectChanges.push(`Redirect ${r.from} now goes straight to ${COUNTDOWN_PATH}`);
+  report("Redirects", redirectChanges);
+  total += redirectChanges.length;
+  if (APPLY && redirectChanges.length > 0) {
+    await RedirectModel.updateOne(
+      { from: COUNTDOWN_OLD_BLOG_PATH },
+      { $set: { to: COUNTDOWN_PATH, type: 301, enabled: true, note: "30-day plan Day 7: countdown guide replaced by /birthday-countdown" } },
+      { upsert: true },
+    );
+    if (chained.length) await RedirectModel.updateMany({ to: COUNTDOWN_OLD_BLOG_PATH }, { $set: { to: COUNTDOWN_PATH } });
+  }
+
+  // Links to the old guide inside other posts.
+  const linking = await Post.find({
+    slug: { $ne: COUNTDOWN_OLD_BLOG_SLUG },
+    $or: [{ body: { $regex: COUNTDOWN_OLD_BLOG_SLUG } }, { "keywords.url": { $regex: COUNTDOWN_OLD_BLOG_SLUG } }],
+  }).lean();
+  for (const other of linking) {
+    report(`Post /blog/${other.slug}`, [`Link to the old countdown guide now points to ${COUNTDOWN_PATH}`]);
+    total += 1;
+    if (APPLY) {
+      await record("post", String(other._id), other, "30-day plan Day 7: link repointed to /birthday-countdown");
+      await Post.updateOne(
+        { _id: other._id },
+        {
+          $set: {
+            body: relinkToCountdown(other.body ?? ""),
+            keywords: (other.keywords ?? []).map((k) => ({ ...k, url: relinkToCountdown(k.url) })),
+          },
+        },
+      );
+    }
+  }
+
+  // A saved navigation replaces the code footer wholesale, so add the link to it.
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+  } else {
+    const before = contentFields(nav as unknown as Plain);
+    const { next, changes } = addCountdownToFooter(before as never);
+    report("Navigation", changes);
+    total += changes.length;
+    if (APPLY && changes.length > 0) {
+      await record("navigation", SINGLETON, before, "30-day plan Day 7: footer link to /birthday-countdown");
+      await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: next.footer } });
+    }
+  }
+  return total;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -402,6 +491,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
       }
       return 1;
     },
+  },
+  {
+    id: "plan-day7-birthday-countdown",
+    label: "Day 7: /birthday-countdown replaces the countdown guide",
+    run: day7BirthdayCountdown,
   },
 ];
 

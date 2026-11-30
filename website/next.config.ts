@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
         destination: "/blog/best-birthday-reminder-apps",
         statusCode: 301,
       },
+      // 30-day plan, Day 7: the old countdown guide gives way to the countdown
+      // tool. This rule wins over the post, which is still in the database.
+      {
+        source: "/blog/how-many-days-until-your-birthday-a-complete-birthday-countdown-guide",
+        destination: "/birthday-countdown",
+        statusCode: 301,
+      },
     ];
   },
 };

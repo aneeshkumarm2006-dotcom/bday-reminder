@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Download } from "lucide-react";
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import {
   Faq,
@@ -39,7 +39,18 @@ import type {
  * Structured data comes out of here rather than the seven route files, so all
  * seven stay three lines long and can't drift apart.
  */
-export async function SeoLandingPage({ page }: { page: SeoLandingPageDef }) {
+export async function SeoLandingPage({
+  page,
+  afterHero,
+}: {
+  page: SeoLandingPageDef;
+  /**
+   * Rendered straight after the hero, from the route file rather than the
+   * stored copy, so a link the plan needs on a page (the Day 7 countdown link)
+   * can't be lost to a saved layout in /seoteam.
+   */
+  afterHero?: ReactNode;
+}) {
   const path = `/${page.slug}`;
   // The cross-link strip names the other pages, so it has to read their
   // *edited* labels and blurbs — off the hardcoded registry, renaming a page in
@@ -174,7 +185,10 @@ export async function SeoLandingPage({ page }: { page: SeoLandingPageDef }) {
         .filter((item) => item.visible)
         .map((item) =>
           item.kind === "section" ? (
-            <Fragment key={item.id}>{section(item.section)}</Fragment>
+            <Fragment key={item.id}>
+              {section(item.section)}
+              {item.section === "hero" && afterHero}
+            </Fragment>
           ) : (
             <SeoBlocksBand key={item.id} item={item} />
           ),

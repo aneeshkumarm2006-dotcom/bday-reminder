@@ -10,6 +10,13 @@
  */
 import { siteConfig, navLinks } from "@/lib/site";
 
+import {
+  COUNTDOWN_DESCRIPTION,
+  COUNTDOWN_KEYWORDS,
+  COUNTDOWN_LABEL,
+  COUNTDOWN_PATH,
+  COUNTDOWN_TITLE,
+} from "./birthday-countdown-page";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -614,14 +621,19 @@ export const DEFAULT_NAV: NavigationConfig = {
       {
         id: "footer-explore",
         title: "Explore",
-        links: SEO_LANDING_PAGES.map((page, i) => ({
+        // 30-day plan, Day 7: the countdown tool sits right after the
+        // countdown app, with its keyword as the link text.
+        links: SEO_LANDING_PAGES.map((page) => ({
           id: `f-${page.slug}`,
           label: page.label,
           href: `/${page.slug}`,
-          order: i,
-          visible: true,
-          external: false,
-        })),
+        }))
+          .flatMap((link) =>
+            link.href === "/birthday-countdown-app"
+              ? [link, { id: "f-birthday-countdown", label: COUNTDOWN_LABEL, href: COUNTDOWN_PATH }]
+              : [link],
+          )
+          .map((link, i) => ({ ...link, order: i, visible: true, external: false })),
       },
       {
         id: "footer-main",
@@ -711,6 +723,15 @@ export const DEFAULT_PAGE_META: Record<string, PageMeta> = {
     description: `Get in touch with the ${siteConfig.name} team.`,
     canonical: "/contact",
     sitemap: { exclude: false, changeFrequency: "yearly", priority: 0.5 },
+  },
+  // 30-day plan, Day 7: the free countdown tool. Title word for word.
+  [COUNTDOWN_PATH]: {
+    ...emptyPageMeta(COUNTDOWN_PATH),
+    title: COUNTDOWN_TITLE,
+    description: COUNTDOWN_DESCRIPTION,
+    keywords: [...COUNTDOWN_KEYWORDS],
+    canonical: COUNTDOWN_PATH,
+    sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
   },
   // The keyword landing pages carry their brief's title and description as the
   // default. They're the site's second-most important URLs after the homepage,

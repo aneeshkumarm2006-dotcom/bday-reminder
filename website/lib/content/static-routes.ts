@@ -1,3 +1,4 @@
+import { COUNTDOWN_LABEL, COUNTDOWN_PATH } from "./birthday-countdown-page";
 import { SEO_LANDING_PAGES, SEO_LANDING_PATHS } from "./seo-pages";
 
 /**
@@ -39,6 +40,9 @@ export const STATIC_ROUTES: RegistryRoute[] = [
       absoluteTitle: true,
     }),
   ),
+  // 30-day plan, Day 7: the free countdown tool (a code page, not a keyword
+  // landing page), also using its exact title.
+  { path: COUNTDOWN_PATH, label: COUNTDOWN_LABEL, kind: "static", absoluteTitle: true },
   { path: "/blog", label: "Blog index", kind: "static" },
   { path: "/contact", label: "Contact", kind: "static" },
   { path: "/privacy", label: "Privacy policy", kind: "static" },
@@ -53,6 +57,7 @@ export const STATIC_ROUTES: RegistryRoute[] = [
 export const GRAPH_ROUTES: string[] = [
   "/",
   ...SEO_LANDING_PATHS,
+  COUNTDOWN_PATH,
   "/blog",
   "/contact",
   "/privacy",

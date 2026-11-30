@@ -24,6 +24,8 @@ export const RESERVED_SLUGS: readonly string[] = [
   "family-birthday-calendar",
   "anniversary-reminder-app",
   "free",
+  // Tool pages (real route files)
+  "birthday-countdown",
   // Authenticated app routes
   "dashboard",
   "people",
