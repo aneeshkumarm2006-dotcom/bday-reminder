@@ -39,6 +39,15 @@ import {
   migrateDay4PageContent,
 } from "../lib/content/migrations/plan-day4";
 import { DAY5_ALARM, DAY5_TRACKER } from "../lib/content/migrations/plan-day5";
+import {
+  DAY6_NEW_PATH,
+  DAY6_NEW_SLUG,
+  DAY6_OLD_PATH,
+  DAY6_OLD_SLUG,
+  migrateDay6Post,
+  relinkToNewPath,
+} from "../lib/content/migrations/plan-day6";
+import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
 import { DAY3_SLUG, migrateDay3PageContent } from "../lib/content/migrations/plan-day3";
 import { migrateFamilyForPublish, migrateHomeTitle } from "../lib/content/migrations/plan-publish-day1-day3";
@@ -47,6 +56,7 @@ import {
   ContentRevisionModel,
   LandingContentModel,
   PageMetaModel,
+  RedirectModel,
   SINGLETON,
   SeoPageContentModel,
 } from "../lib/content/models";
@@ -235,6 +245,74 @@ async function publishLanding(
   return changes.length;
 }
 
+/**
+ * Day 6: move the best-apps post to its short URL, 301 the old URL to it in one
+ * hop, apply the plan's edits, and repoint links to the old URL in other posts.
+ * Throws when the post can't be found, so the step isn't marked done and the
+ * next build tries again.
+ */
+async function day6BestAppsPost(): Promise<number> {
+  const post =
+    (await Post.findOne({ slug: DAY6_OLD_SLUG }).lean()) ??
+    (await Post.findOne({ slug: DAY6_NEW_SLUG }).lean());
+  if (!post) throw new Error(`Day 6: no post at /blog/${DAY6_OLD_SLUG} or /blog/${DAY6_NEW_SLUG}`);
+  const clash = await Post.findOne({ slug: DAY6_NEW_SLUG, _id: { $ne: post._id } }).lean();
+  if (clash) throw new Error(`Day 6: another post already uses /blog/${DAY6_NEW_SLUG}`);
+
+  const changes: string[] = [];
+  const { next, changes: postChanges } = migrateDay6Post(post);
+  changes.push(...postChanges);
+  if (post.slug !== DAY6_NEW_SLUG) changes.unshift(`URL: /blog/${post.slug} -> ${DAY6_NEW_PATH}`);
+  report("Best apps post", changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    await record("post", String(post._id), post, "30-day plan Day 6: short URL, 2026 title, table, platform H2s");
+    await Post.updateOne({ _id: post._id }, { $set: { ...next, slug: DAY6_NEW_SLUG } });
+  }
+
+  // The old URL 301s straight to the new one, and nothing chains through it.
+  const redirectChanges: string[] = [];
+  const existing = await RedirectModel.findOne({ from: DAY6_OLD_PATH }).lean();
+  if (!existing || existing.to !== DAY6_NEW_PATH || existing.type !== 301 || !existing.enabled) {
+    redirectChanges.push(`301 ${DAY6_OLD_PATH} -> ${DAY6_NEW_PATH}`);
+  }
+  const chained = await RedirectModel.find({ to: DAY6_OLD_PATH }).lean();
+  for (const r of chained) redirectChanges.push(`Redirect ${r.from} now goes straight to ${DAY6_NEW_PATH}`);
+  report("Redirects", redirectChanges);
+  total += redirectChanges.length;
+  if (APPLY) {
+    await RedirectModel.updateOne(
+      { from: DAY6_OLD_PATH },
+      { $set: { to: DAY6_NEW_PATH, type: 301, enabled: true, note: "30-day plan Day 6: best apps post moved to its short URL" } },
+      { upsert: true },
+    );
+    if (chained.length) await RedirectModel.updateMany({ to: DAY6_OLD_PATH }, { $set: { to: DAY6_NEW_PATH } });
+  }
+
+  // Links to the old URL inside other posts.
+  const linking = await Post.find({
+    _id: { $ne: post._id },
+    $or: [{ body: { $regex: DAY6_OLD_SLUG } }, { "keywords.url": { $regex: DAY6_OLD_SLUG } }],
+  }).lean();
+  for (const other of linking) {
+    report(`Post /blog/${other.slug}`, ["Link to the best apps post now uses the short URL"]);
+    total += 1;
+    if (APPLY) {
+      await record("post", String(other._id), other, "30-day plan Day 6: link to the moved best apps post");
+      await Post.updateOne(
+        { _id: other._id },
+        {
+          $set: {
+            body: relinkToNewPath(other.body ?? ""),
+            keywords: (other.keywords ?? []).map((k) => ({ ...k, url: relinkToNewPath(k.url) })),
+          },
+        },
+      );
+    }
+  }
+  return total;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -282,6 +360,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
       }
       return total;
     },
+  },
+  {
+    id: "plan-day6-best-apps-post",
+    label: "Day 6: best birthday reminder apps post",
+    run: day6BestAppsPost,
   },
 ];
 

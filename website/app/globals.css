@@ -311,6 +311,27 @@ body {
   background: none;
   padding: 0;
 }
+.prose-blog table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.prose-blog th,
+.prose-blog td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+  min-width: 6.5rem;
+}
+.prose-blog th {
+  background: var(--surface-sunken);
+  font-weight: 600;
+  color: var(--ink);
+}
 .prose-blog hr {
   border: none;
   border-top: 1px solid var(--border-subtle);

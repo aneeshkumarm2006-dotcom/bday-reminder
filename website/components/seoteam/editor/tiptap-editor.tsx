@@ -33,6 +33,8 @@ import { TextField } from "@/components/ui/input";
 import { cloudinaryPublicId } from "@/lib/blog/image-url";
 import { cn } from "@/lib/utils";
 
+import { RawTable } from "./raw-table";
+
 interface TiptapEditorProps {
   /** Live current HTML value. Seeds the editor once; also drives the HTML view. */
   initialContent: string;
@@ -149,6 +151,7 @@ export function TiptapEditor({
         HTMLAttributes: { rel: "noopener noreferrer", target: "_blank" },
       }),
       ImageExt.configure({ inline: false, allowBase64: true }),
+      RawTable,
       Placeholder.configure({
         placeholder: "Write or paste your content here…",
       }),

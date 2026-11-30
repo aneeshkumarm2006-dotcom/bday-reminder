@@ -28,6 +28,8 @@ export function sanitizePostHtml(dirty: string): string {
       "p", "br", "strong", "b", "em", "i", "u", "s", "strike", "mark",
       "sub", "sup", "h2", "h3", "h4", "ul", "ol", "li", "blockquote",
       "a", "img", "code", "pre", "hr", "figure", "figcaption",
+      // Comparison tables (30-day plan, e.g. the best-apps post).
+      "table", "thead", "tbody", "tr", "th", "td",
     ],
     allowedAttributes: {
       a: ["href", "target", "rel", "title"],
