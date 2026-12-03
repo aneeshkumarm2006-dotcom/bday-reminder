@@ -38,6 +38,15 @@ const CLAUSE_SEPARATOR = String.raw`(?::|\s+[–—-]\s+|\s+\|\s+)`;
 /** Trailing characters that would leave a shortened title dangling. */
 const DANGLING = /[\s,;:.–—\-|/&]+$/;
 
+/**
+ * Title tags set by the 30-day plan (kept within 60 characters). They're used
+ * as written, without the sitewide suffix, because the suffix would push them
+ * past 60 characters. Day 9's is 59.
+ */
+export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
+  "What Is a Half Birthday? Meaning, How to Find It + 20 Ideas",
+]);
+
 /** The metadata `title` shape: a bare string lets Next append the sitewide template. */
 export type MetadataTitle = string | { absolute: string };
 
@@ -156,6 +165,7 @@ export function buildPostTitle(
   const suffix = template.includes("%s") ? template.replace("%s", "") : null;
   const full = collapse(post.metaTitle || post.title || "");
   if (!full) return { absolute: siteConfig.name };
+  if (PLAN_EXACT_TITLES.has(full)) return { absolute: full };
 
   for (const candidate of [full, ...clausePrefixes(full)]) {
     if (suffix !== null && candidate.length + suffix.length <= budget) {

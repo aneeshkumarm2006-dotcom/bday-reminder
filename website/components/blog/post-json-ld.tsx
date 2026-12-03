@@ -1,4 +1,5 @@
 import { PageGraph } from "@/components/page-graph";
+import { faqFromPostHtml } from "@/lib/blog/faq";
 import { buildPostDescription } from "@/lib/blog/seo-meta";
 import type { Post } from "@/lib/blog/types";
 import { getPageMeta, getSiteSettings } from "@/lib/content/get";
@@ -15,6 +16,9 @@ import { articleId, blogPostingNodes, primaryImageId } from "@/lib/content/page-
  * "Birthday Reminders" had written it, while the page rendered no byline at all.
  * `authorNode` now returns a reference to the Organization in that case, and a
  * `Person` only for a name a person actually has.
+ *
+ * A post with an FAQ section in its body (an "FAQ" H2 with H3 questions) gets
+ * FAQ schema for it; see `faqFromPostHtml`.
  */
 export async function PostJsonLd({ post }: { post: Post }) {
   const path = `/blog/${post.slug}`;
@@ -35,6 +39,7 @@ export async function PostJsonLd({ post }: { post: Post }) {
         { name: "Blog", path: "/blog" },
         { name: post.title },
       ]}
+      faq={faqFromPostHtml(post.body)}
       mainEntityId={articleId(post.slug)}
       primaryImageId={primaryImageId(path)}
       datePublished={post.publishedAt ?? post.createdAt}

@@ -53,6 +53,8 @@ import {
   COUNTDOWN_PATH,
 } from "../lib/content/birthday-countdown-page";
 import { addCountdownToFooter, relinkToCountdown } from "../lib/content/migrations/plan-day7";
+import { addHalfBirthdayToFooter } from "../lib/content/migrations/plan-day8";
+import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
 import { DAY3_SLUG, migrateDay3PageContent } from "../lib/content/migrations/plan-day3";
@@ -417,6 +419,48 @@ async function day7BirthdayCountdown(): Promise<number> {
   return total;
 }
 
+/**
+ * Day 8: the new /half-birthday-calculator tool. Nothing in Mongo to move; a
+ * saved navigation replaces the code footer wholesale, so add the link to it.
+ */
+async function day8HalfBirthday(): Promise<number> {
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return 0;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next, changes } = addHalfBirthdayToFooter(before as never);
+  report("Navigation", changes);
+  if (APPLY && changes.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 8: footer link to /half-birthday-calculator");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: next.footer } });
+  }
+  return changes.length;
+}
+
+/**
+ * Day 9: the new "what is a half birthday" post, published at its plan URL.
+ * If a post already uses the slug it's brought in line instead (revision
+ * first), so nothing is duplicated. Throws on a database error, so the step
+ * isn't marked done and the next build tries again.
+ */
+async function day9HalfBirthdayPost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY9_SLUG }).lean();
+  const { next, changes } = buildDay9Post(existing, new Date());
+  report(`Post ${DAY9_PATH}`, changes);
+  if (!APPLY || changes.length === 0) return changes.length;
+  const summary = "30-day plan Day 9: what is a half birthday post";
+  if (existing) {
+    await record("post", String(existing._id), existing, summary);
+    await Post.updateOne({ _id: existing._id }, { $set: next });
+  } else {
+    const created = await Post.create(next);
+    await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+  }
+  return changes.length;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -496,6 +540,16 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day7-birthday-countdown",
     label: "Day 7: /birthday-countdown replaces the countdown guide",
     run: day7BirthdayCountdown,
+  },
+  {
+    id: "plan-day8-half-birthday",
+    label: "Day 8: /half-birthday-calculator footer link",
+    run: day8HalfBirthday,
+  },
+  {
+    id: "plan-day9-half-birthday-post",
+    label: "Day 9: /blog/what-is-a-half-birthday post",
+    run: day9HalfBirthdayPost,
   },
 ];
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BirthdayCountdownTool, CountdownMonthTable } from "@/components/marketing/birthday-countdown-tool";
+import { HalfBirthdayToolLink } from "@/components/marketing/half-birthday-tool-link";
 import { Faq } from "@/components/marketing/landing-sections";
 import { PageGraph } from "@/components/page-graph";
 import {
@@ -71,6 +72,9 @@ export default async function BirthdayCountdownRoute() {
           </div>
         </div>
       </section>
+
+      {/* 30-day plan, Day 8: the sister tool for half birthdays. */}
+      <HalfBirthdayToolLink />
 
       <section className="mx-auto w-full max-w-2xl px-5 py-12">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">

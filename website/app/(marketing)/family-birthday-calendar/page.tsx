@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { HalfBirthdayToolLink } from "@/components/marketing/half-birthday-tool-link";
 import { SeoLandingPage } from "@/components/marketing/seo-landing";
 import { getSeoPageContent } from "@/lib/content/get";
 import { seoLandingMetadata } from "@/lib/content/metadata";
@@ -18,7 +19,7 @@ export default async function FamilyBirthdayCalendarRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} />
+      <SeoLandingPage page={page} afterHero={<HalfBirthdayToolLink />} />
     </>
   );
 }

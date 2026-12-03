@@ -17,6 +17,13 @@ import {
   COUNTDOWN_PATH,
   COUNTDOWN_TITLE,
 } from "./birthday-countdown-page";
+import {
+  HALF_DESCRIPTION,
+  HALF_KEYWORDS,
+  HALF_LABEL,
+  HALF_PATH,
+  HALF_TITLE,
+} from "./half-birthday-page";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -621,8 +628,9 @@ export const DEFAULT_NAV: NavigationConfig = {
       {
         id: "footer-explore",
         title: "Explore",
-        // 30-day plan, Day 7: the countdown tool sits right after the
-        // countdown app, with its keyword as the link text.
+        // 30-day plan, Days 7 and 8: the countdown tool and then the half
+        // birthday calculator sit right after the countdown app, each with its
+        // keyword as the link text.
         links: SEO_LANDING_PAGES.map((page) => ({
           id: `f-${page.slug}`,
           label: page.label,
@@ -630,7 +638,11 @@ export const DEFAULT_NAV: NavigationConfig = {
         }))
           .flatMap((link) =>
             link.href === "/birthday-countdown-app"
-              ? [link, { id: "f-birthday-countdown", label: COUNTDOWN_LABEL, href: COUNTDOWN_PATH }]
+              ? [
+                  link,
+                  { id: "f-birthday-countdown", label: COUNTDOWN_LABEL, href: COUNTDOWN_PATH },
+                  { id: "f-half-birthday-calculator", label: HALF_LABEL, href: HALF_PATH },
+                ]
               : [link],
           )
           .map((link, i) => ({ ...link, order: i, visible: true, external: false })),
@@ -731,6 +743,15 @@ export const DEFAULT_PAGE_META: Record<string, PageMeta> = {
     description: COUNTDOWN_DESCRIPTION,
     keywords: [...COUNTDOWN_KEYWORDS],
     canonical: COUNTDOWN_PATH,
+    sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
+  },
+  // 30-day plan, Day 8: the half birthday calculator. Title word for word.
+  [HALF_PATH]: {
+    ...emptyPageMeta(HALF_PATH),
+    title: HALF_TITLE,
+    description: HALF_DESCRIPTION,
+    keywords: [...HALF_KEYWORDS],
+    canonical: HALF_PATH,
     sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
   },
   // The keyword landing pages carry their brief's title and description as the
