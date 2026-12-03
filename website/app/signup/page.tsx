@@ -14,6 +14,7 @@ import {
 import { GoogleAuthButton } from "@/components/app/google-auth-button";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
+import { track } from "@/lib/analytics";
 import { ApiError } from "@/lib/api";
 import { DEFAULT_AFTER_AUTH, safeNextPath, withNext } from "@/lib/next-path";
 import { useAuth } from "@/providers/auth-provider";
@@ -44,19 +45,25 @@ function SignupForm() {
     setError(null);
     if (password.length < 8) {
       setError("Use at least 8 characters for your password.");
+      track("form_error", { form_name: "signup", error_type: "validation" });
       return;
     }
     if (!isCompleteDateParts(birthday)) {
       setError("Add the month and day of your birthday.");
+      track("form_error", { form_name: "signup", error_type: "validation" });
       return;
     }
     setBusy(true);
     try {
       await signUp({ name: name.trim(), email: email.trim(), password, birthday });
+      // Only after the API has created the account.
+      track("sign_up", { form_name: "signup", method: "email" });
       router.replace(next);
     } catch (err) {
+      const conflict = err instanceof ApiError && err.status === 409;
+      track("form_error", { form_name: "signup", error_type: conflict ? "conflict" : "server" });
       setError(
-        err instanceof ApiError && err.status === 409
+        conflict
           ? "An account with that email already exists. Try signing in."
           : "Couldn't create your account. Check your connection and try again.",
       );
@@ -80,7 +87,7 @@ function SignupForm() {
         </>
       }
     >
-      <form onSubmit={submit} className="flex flex-col gap-4">
+      <form onSubmit={submit} data-form-name="signup" className="flex flex-col gap-4">
         <TextField
           label="Name"
           autoComplete="name"

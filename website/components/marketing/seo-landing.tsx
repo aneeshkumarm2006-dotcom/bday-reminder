@@ -277,7 +277,10 @@ function SeoHero({ page }: { page: SeoLandingPageDef }) {
           {hero.subheading}
         </p>
 
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+        <div
+          className="mt-8 flex flex-col items-center gap-3 sm:flex-row"
+          data-cta-location="hero"
+        >
           {hero.primaryCta.label &&
             (isFileHref(hero.primaryCta.href) ? (
               // A file in `public/` isn't a route, so it can't be a <Link> —
@@ -286,6 +289,7 @@ function SeoHero({ page }: { page: SeoLandingPageDef }) {
               <a
                 href={hero.primaryCta.href}
                 download
+                data-cta="download"
                 className={`${buttonVariants({ size: "lg" })} gap-2 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(44,75,216,0.6)]`}
               >
                 <Download size={17} aria-hidden="true" />
@@ -294,6 +298,7 @@ function SeoHero({ page }: { page: SeoLandingPageDef }) {
             ) : (
               <Link
                 href={hero.primaryCta.href}
+                data-cta="hero_primary"
                 className={`${buttonVariants({ size: "lg" })} hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(44,75,216,0.6)]`}
               >
                 {hero.primaryCta.label}
@@ -302,13 +307,16 @@ function SeoHero({ page }: { page: SeoLandingPageDef }) {
           {hero.secondaryCta.label && (
             <Link
               href={hero.secondaryCta.href}
+              data-cta="hero_secondary"
               className={`${buttonVariants({ variant: "secondary", size: "lg" })} hover:-translate-y-0.5`}
             >
               {hero.secondaryCta.label}
             </Link>
           )}
         </div>
-        <StoreBadges onlyLive appName="Circle the date" className="mt-5 justify-center" />
+        <div data-cta-location="hero">
+          <StoreBadges onlyLive appName="Circle the date" className="mt-5 justify-center" />
+        </div>
         {hero.footnote && <p className="mt-4 text-sm text-ink-muted">{hero.footnote}</p>}
       </div>
 
@@ -363,9 +371,13 @@ function SeoDownloadBand({ download }: { download: SeoDownload }) {
             )}
           </div>
 
-          <div className="flex flex-col items-start gap-3 lg:items-center lg:text-center">
+          <div
+            className="flex flex-col items-start gap-3 lg:items-center lg:text-center"
+            data-cta-location="download_band"
+          >
             <a
               href={download.href}
+              data-cta="download"
               download={download.fileName || undefined}
               className={`${buttonVariants({ size: "lg" })} gap-2 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(44,75,216,0.6)]`}
             >

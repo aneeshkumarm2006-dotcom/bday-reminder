@@ -27,6 +27,7 @@ import {
   type PersonWithEvents,
   type SmsChannel,
 } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { monthAbbr } from "@/lib/dates";
 import { eventTypeMeta } from "@/lib/event-style";
 import { saveGmailReturn, takeGmailReturn } from "@/lib/gmail-return";
@@ -99,6 +100,7 @@ export function PersonForm({
   const { toast } = useToast();
   const { user } = useAuth();
   const person = existing?.person;
+  const formName = person ? "edit_person" : "add_person";
 
   const birthday = existing?.events.find((e) => e.type === "birthday");
 
@@ -265,25 +267,30 @@ export function PersonForm({
     e.preventDefault();
     if (!fullName.trim()) {
       toast({ message: "Add a name.", tone: "error" });
+      track("form_error", { form_name: formName, error_type: "validation" });
       return;
     }
     const trimmedEmail = email.trim();
     if (trimmedEmail && !EMAIL_RE.test(trimmedEmail)) {
       toast({ message: "Enter a valid email address.", tone: "error" });
+      track("form_error", { form_name: formName, error_type: "validation" });
       return;
     }
     if (autoSendOn && !trimmedEmail) {
       toast({ message: "Add an email so the birthday greeting has somewhere to go.", tone: "error" });
+      track("form_error", { form_name: formName, error_type: "validation" });
       return;
     }
     if (autoSmsOn && !phone.trim()) {
       toast({ message: "Add a phone so the birthday SMS has somewhere to go.", tone: "error" });
+      track("form_error", { form_name: formName, error_type: "validation" });
       return;
     }
     // A half-typed number would be stored and then silently skipped at send time,
     // so catch it here while the country picker is still on screen.
     if (phone.trim() && !isE164(phone)) {
       toast({ message: "That phone number looks incomplete — check the digits.", tone: "error" });
+      track("form_error", { form_name: formName, error_type: "validation" });
       return;
     }
     const relationshipTag = useCustom ? customTag.trim() || null : tag || null;
@@ -325,17 +332,20 @@ export function PersonForm({
           // Extra anniversary/custom dates created with the person (FR-16).
           events: pendingEvents.length > 0 ? pendingEvents : undefined,
         });
+        // Adding a person creates their birthday reminder server-side.
+        track("create_reminder", { form_name: formName });
         toast({ message: "Person added.", tone: "success" });
         router.replace(`/people/${created.id}`);
       }
     } catch {
+      track("form_error", { form_name: formName, error_type: "server" });
       toast({ message: "Couldn't save. Try again.", tone: "error" });
       setBusy(false);
     }
   };
 
   return (
-    <form onSubmit={submit} className="flex max-w-xl flex-col gap-5">
+    <form onSubmit={submit} data-form-name={formName} className="flex max-w-xl flex-col gap-5">
       {/* Photo + name */}
       <div className="flex items-center gap-4">
         <label className="group relative cursor-pointer" aria-label="Upload photo">

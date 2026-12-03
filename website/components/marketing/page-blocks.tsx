@@ -204,13 +204,20 @@ function HeroBlockView({ block }: { block: HeroBlock }) {
         {(block.primaryCta.label || block.secondaryCta.label) && (
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
             {block.primaryCta.label && (
-              <Link href={block.primaryCta.href} className={buttonVariants({ size: "lg" })}>
+              <Link
+                href={block.primaryCta.href}
+                data-cta="hero_primary"
+                data-cta-location="hero_block"
+                className={buttonVariants({ size: "lg" })}
+              >
                 {block.primaryCta.label}
               </Link>
             )}
             {block.secondaryCta.label && (
               <Link
                 href={block.secondaryCta.href}
+                data-cta="hero_secondary"
+                data-cta-location="hero_block"
                 className={buttonVariants({ variant: "secondary", size: "lg" })}
               >
                 {block.secondaryCta.label}
@@ -470,6 +477,8 @@ function CtaBlockView({ block }: { block: CtaBlock }) {
           {block.cta.label && (
             <Link
               href={block.cta.href}
+              data-cta="cta_block"
+              data-cta-location="cta_block"
               className={`${buttonVariants({ size: "lg" })} mt-8 hover:-translate-y-0.5`}
             >
               {block.cta.label}
@@ -745,6 +754,15 @@ function StepsBlockView({ block }: { block: StepsBlock }) {
   );
 }
 
+/** "Free forever" → "free_forever": a stable cta_name from an admin label. */
+function ctaSlug(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40);
+}
+
 function PricingBlockView({ block }: { block: PricingBlock }) {
   if (block.tiers.length === 0) return null;
   const columns =
@@ -795,6 +813,8 @@ function PricingBlockView({ block }: { block: PricingBlock }) {
               {tier.cta.label && (
                 <Link
                   href={tier.cta.href}
+                  data-cta={`pricing_${ctaSlug(tier.name) || "tier"}`}
+                  data-cta-location="pricing"
                   className={`${buttonVariants({
                     variant: tier.highlight ? "primary" : "secondary",
                   })} mt-6 w-full`}

@@ -11,6 +11,12 @@ import type { SiteSettings } from "@/lib/content/types";
  * (validated against `G-…`, `GTM-…`, digits), and they're interpolated into
  * these fixed templates. The regex guards mean the interpolated value can't
  * contain quotes, angle brackets, or anything else script-shaped.
+ *
+ * GA4 custom events (scroll depth, CTA clicks, form starts…) are sent by
+ * `<AnalyticsTracker />` and `track()` in `lib/analytics.ts`. `page_type` goes
+ * in through `set` rather than `config` on purpose: `config` parameters
+ * outrank `set`, so a page type pinned there would stick to the first route
+ * and the tracker's per-route `set` could never update it.
  */
 
 /** Belt and braces: only ever emit an ID that still matches its format. */
@@ -38,7 +44,24 @@ export function AnalyticsScripts({ analytics }: { analytics: SiteSettings["analy
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${ga4}');
+            gtag('set', { page_type: window.__bdrPageType || 'other' });
+            (function () {
+              var hour = new Date().getHours();
+              // Invite links carry a credential-like token in the path; never
+              // let it reach GA. Send that one page_view by hand with the token
+              // removed (event-level, so later page_views are unaffected).
+              var invite = /^\\/invite\\/[^/?#]+/.test(location.pathname);
+              gtag('config', '${ga4}', invite
+                ? { visitor_local_hour: hour, send_page_view: false }
+                : { visitor_local_hour: hour });
+              if (invite) {
+                gtag('event', 'page_view', {
+                  page_location: location.origin + '/invite/redacted',
+                  page_path: '/invite/redacted',
+                  visitor_local_hour: hour
+                });
+              }
+            })();
           `}
           </Script>
         </>

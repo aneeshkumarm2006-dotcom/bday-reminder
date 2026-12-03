@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
 import { AuthShell } from "@/components/app/auth-shell";
+import { track } from "@/lib/analytics";
 import { DEFAULT_AFTER_AUTH, takeStashedNextPath, withNext } from "@/lib/next-path";
 import { useAuth } from "@/providers/auth-provider";
 
@@ -35,12 +36,15 @@ function GoogleCallback() {
     completeGoogleSession(handoff)
       // A brand-new Google account never saw a signup form, so it's the one
       // path that still owes us a birthday. Everyone else goes straight in.
-      .then(({ isNew }) =>
+      .then(({ isNew }) => {
+        // The backend just created the account: a Google sign-up.
+        if (isNew) track("sign_up", { form_name: "signup", method: "google" });
         router.replace(
           isNew ? withNext("/welcome/birthday", next) : (next ?? DEFAULT_AFTER_AUTH),
-        ),
-      )
+        );
+      })
       .catch(() => {
+        track("form_error", { form_name: "google_auth", error_type: "server" });
         setFailed(true);
         router.replace("/login?google=error");
       });

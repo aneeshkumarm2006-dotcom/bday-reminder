@@ -8,6 +8,7 @@ import { AuthShell } from "@/components/app/auth-shell";
 import { GoogleAuthButton } from "@/components/app/google-auth-button";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
+import { track } from "@/lib/analytics";
 import { ApiError } from "@/lib/api";
 import { DEFAULT_AFTER_AUTH, safeNextPath, withNext } from "@/lib/next-path";
 import { useAuth } from "@/providers/auth-provider";
@@ -49,8 +50,10 @@ function LoginForm() {
       await signIn(email.trim(), password);
       router.replace(next);
     } catch (err) {
+      const rejected = err instanceof ApiError && err.status === 401;
+      track("form_error", { form_name: "login", error_type: rejected ? "invalid_credentials" : "server" });
       setError(
-        err instanceof ApiError && err.status === 401
+        rejected
           ? "That email and password don't match. Try again."
           : "Couldn't sign you in. Check your connection and try again.",
       );
@@ -74,7 +77,7 @@ function LoginForm() {
         </>
       }
     >
-      <form onSubmit={submit} className="flex flex-col gap-4">
+      <form onSubmit={submit} data-form-name="login" className="flex flex-col gap-4">
         {googleError && (
           <p role="alert" className="text-sm text-danger-fg">
             {googleError}

@@ -22,6 +22,7 @@ import {
   type ImportPreviewRow,
   type ImportResolution,
 } from "@/lib/api";
+import { track } from "@/lib/analytics";
 import { parseCsv } from "@/lib/csv";
 import { maxDayInMonth, monthAbbr } from "@/lib/dates";
 import { useAuth } from "@/providers/auth-provider";
@@ -252,9 +253,11 @@ export default function ImportPage() {
       const res = await importApi.commit(items);
       setSummary(res.summary);
       setPhase("done");
+      track("create_reminder", { form_name: "import" });
       qc.invalidateQueries({ queryKey: ["people"] });
       qc.invalidateQueries({ queryKey: ["upcoming"] });
     } catch {
+      track("form_error", { form_name: "import", error_type: "server" });
       toast({ message: "Couldn't import. Try again.", tone: "error" });
     } finally {
       setBusy(false);

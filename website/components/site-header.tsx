@@ -60,6 +60,8 @@ export function SiteHeader({
               {ctas.loginLabel && (
                 <Link
                   href="/login"
+                  data-cta="login"
+                  data-cta-location="header"
                   className={buttonVariants({ variant: "ghost", size: "sm" })}
                 >
                   {ctas.loginLabel}
@@ -67,7 +69,12 @@ export function SiteHeader({
               )}
               {ctas.signupLabel &&
                 (ctas.signupHref ? (
-                  <Link href={ctas.signupHref} className={buttonVariants({ size: "sm" })}>
+                  <Link
+                    href={ctas.signupHref}
+                    data-cta="signup"
+                    data-cta-location="header"
+                    className={buttonVariants({ size: "sm" })}
+                  >
                     {ctas.signupLabel}
                   </Link>
                 ) : (
@@ -84,6 +91,8 @@ export function SiteHeader({
           {ctas.show && ctas.signupLabel && ctas.signupHref && (
             <Link
               href={ctas.signupHref}
+              data-cta="signup"
+              data-cta-location="header_mobile"
               className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-biro px-4 text-sm font-semibold text-paper transition-colors hover:bg-biro-hover md:hidden"
             >
               {ctas.signupLabel}

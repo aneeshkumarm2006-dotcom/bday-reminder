@@ -89,6 +89,7 @@ export function StoreBadge({
   return (
     <a
       href={config.url}
+      data-cta={platform === "appStore" ? "app_store" : "play_store"}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

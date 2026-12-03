@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import { AnalyticsScripts } from "@/components/analytics-scripts";
+import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AppProviders } from "@/providers/app-providers";
 import { getSiteSettings } from "@/lib/content/get";
@@ -135,6 +136,8 @@ export default async function RootLayout({
 
         {/* Tag IDs come from Site settings; never a raw script blob. */}
         <AnalyticsScripts analytics={analytics} />
+        {/* Custom GA4 events; a no-op when the GA tag isn't on the page. */}
+        <AnalyticsTracker />
       </body>
     </html>
   );

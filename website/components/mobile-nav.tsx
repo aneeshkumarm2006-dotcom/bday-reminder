@@ -68,6 +68,8 @@ export function MobileNav({
               {ctas.loginLabel && (
                 <Link
                   href="/login"
+                  data-cta="login"
+                  data-cta-location="mobile_nav"
                   onClick={() => setOpen(false)}
                   className="block rounded-md px-3 py-3 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-sunken hover:text-ink"
                 >
@@ -78,6 +80,8 @@ export function MobileNav({
                 (ctas.signupHref ? (
                   <Link
                     href={ctas.signupHref}
+                    data-cta="signup"
+                    data-cta-location="mobile_nav"
                     onClick={() => setOpen(false)}
                     className="block rounded-md px-3 py-3 text-sm font-medium text-biro transition-colors hover:bg-surface-sunken"
                   >

@@ -226,7 +226,7 @@ export async function Hero({ content }: { content: HeroSectionContent }) {
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(60%_60%_at_30%_0%,var(--biro-tint),transparent_70%)] opacity-70"
         />
         <div className="mx-auto grid w-full max-w-5xl items-center gap-12 px-5 pb-16 pt-12 sm:pt-20 lg:grid-cols-[1.1fr_1fr]">
-          <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-6" data-cta-location="hero">
             {content.badge && (
               <span className="inline-flex items-center rounded-full bg-biro-tint px-3.5 py-1.5 text-xs font-semibold text-biro-pressed sm:text-sm">
                 {content.badge}
@@ -254,7 +254,11 @@ export async function Hero({ content }: { content: HeroSectionContent }) {
                 {primary.label && (
                   <p className="text-sm text-ink-secondary">
                     On a computer?{" "}
-                    <Link href={primary.href} className="font-semibold text-biro hover:text-biro-hover">
+                    <Link
+                      href={primary.href}
+                      data-cta="hero_primary"
+                      className="font-semibold text-biro hover:text-biro-hover"
+                    >
                       {primary.label} →
                     </Link>
                   </p>
@@ -265,6 +269,7 @@ export async function Hero({ content }: { content: HeroSectionContent }) {
                 {primary.label && (
                   <Link
                     href={primary.href}
+                    data-cta="hero_primary"
                     className={`${buttonVariants({ size: "lg" })} hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(44,75,216,0.6)]`}
                   >
                     {primary.label}
@@ -273,6 +278,7 @@ export async function Hero({ content }: { content: HeroSectionContent }) {
                 {secondary.label && (
                   <Link
                     href={secondary.href}
+                    data-cta="hero_secondary"
                     className={`${buttonVariants({ variant: "secondary", size: "lg" })} hover:-translate-y-0.5`}
                   >
                     {secondary.label}
@@ -577,11 +583,12 @@ export function GetTheApp({ content }: { content: GetTheAppSectionContent }) {
           </h2>
           <p className="mt-4 max-w-xl text-pretty text-[#b7b2a8]">{content.body}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3" data-cta-location="get_the_app">
             {content.storeBadges && <StoreBadges className="" appName="Circle the date" tone="dark" />}
             {content.ctaLabel && (
               <Link
                 href={content.ctaHref}
+                data-cta="get_the_app"
                 className="inline-flex h-14 items-center rounded-full border-2 border-white/25 px-6 font-semibold text-[#f4f2ec] transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-white/60"
               >
                 {content.ctaLabel}
