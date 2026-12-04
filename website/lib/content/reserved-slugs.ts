@@ -27,6 +27,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   // Tool pages (real route files)
   "birthday-countdown",
   "half-birthday-calculator",
+  "birthday-list-template",
   // Authenticated app routes
   "dashboard",
   "people",

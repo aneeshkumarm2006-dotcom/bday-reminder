@@ -1,4 +1,5 @@
 import { COUNTDOWN_LABEL, COUNTDOWN_PATH } from "./birthday-countdown-page";
+import { LIST_LABEL, LIST_PATH } from "./birthday-list-template-page";
 import { HALF_LABEL, HALF_PATH } from "./half-birthday-page";
 import { SEO_LANDING_PAGES, SEO_LANDING_PATHS } from "./seo-pages";
 
@@ -46,6 +47,8 @@ export const STATIC_ROUTES: RegistryRoute[] = [
   { path: COUNTDOWN_PATH, label: COUNTDOWN_LABEL, kind: "static", absoluteTitle: true },
   // Day 8: the half birthday calculator, same shape.
   { path: HALF_PATH, label: HALF_LABEL, kind: "static", absoluteTitle: true },
+  // Day 10: the birthday list template, same shape.
+  { path: LIST_PATH, label: LIST_LABEL, kind: "static", absoluteTitle: true },
   { path: "/blog", label: "Blog index", kind: "static" },
   { path: "/contact", label: "Contact", kind: "static" },
   { path: "/privacy", label: "Privacy policy", kind: "static" },
@@ -62,6 +65,7 @@ export const GRAPH_ROUTES: string[] = [
   ...SEO_LANDING_PATHS,
   COUNTDOWN_PATH,
   HALF_PATH,
+  LIST_PATH,
   "/blog",
   "/contact",
   "/privacy",

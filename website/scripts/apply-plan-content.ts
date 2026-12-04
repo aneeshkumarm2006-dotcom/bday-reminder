@@ -54,6 +54,7 @@ import {
 } from "../lib/content/birthday-countdown-page";
 import { addCountdownToFooter, relinkToCountdown } from "../lib/content/migrations/plan-day7";
 import { addHalfBirthdayToFooter } from "../lib/content/migrations/plan-day8";
+import { addListTemplateToFooter } from "../lib/content/migrations/plan-day10";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -440,6 +441,26 @@ async function day8HalfBirthday(): Promise<number> {
 }
 
 /**
+ * Day 10: the new /birthday-list-template page. Like Day 8, the only thing in
+ * Mongo to touch is a saved navigation's footer.
+ */
+async function day10ListTemplate(): Promise<number> {
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return 0;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next, changes } = addListTemplateToFooter(before as never);
+  report("Navigation", changes);
+  if (APPLY && changes.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 10: footer link to /birthday-list-template");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: next.footer } });
+  }
+  return changes.length;
+}
+
+/**
  * Day 9: the new "what is a half birthday" post, published at its plan URL.
  * If a post already uses the slug it's brought in line instead (revision
  * first), so nothing is duplicated. Throws on a database error, so the step
@@ -550,6 +571,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day9-half-birthday-post",
     label: "Day 9: /blog/what-is-a-half-birthday post",
     run: day9HalfBirthdayPost,
+  },
+  {
+    id: "plan-day10-list-template",
+    label: "Day 10: /birthday-list-template footer link",
+    run: day10ListTemplate,
   },
 ];
 
