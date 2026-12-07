@@ -56,6 +56,7 @@ import { addCountdownToFooter, relinkToCountdown } from "../lib/content/migratio
 import { addHalfBirthdayToFooter } from "../lib/content/migrations/plan-day8";
 import { addListTemplateToFooter } from "../lib/content/migrations/plan-day10";
 import { addCalendarTemplateToFooter } from "../lib/content/migrations/plan-day11";
+import { addEmailRemindersToFooter } from "../lib/content/migrations/plan-day12";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -482,6 +483,26 @@ async function day11CalendarTemplate(): Promise<number> {
 }
 
 /**
+ * Day 12: the new /birthday-email-reminders page. Like Days 10 and 11, the
+ * only thing in Mongo to touch is a saved navigation's footer.
+ */
+async function day12EmailReminders(): Promise<number> {
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return 0;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next, changes } = addEmailRemindersToFooter(before as never);
+  report("Navigation", changes);
+  if (APPLY && changes.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 12: footer link to /birthday-email-reminders");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: next.footer } });
+  }
+  return changes.length;
+}
+
+/**
  * Day 9: the new "what is a half birthday" post, published at its plan URL.
  * If a post already uses the slug it's brought in line instead (revision
  * first), so nothing is duplicated. Throws on a database error, so the step
@@ -602,6 +623,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day11-calendar-template",
     label: "Day 11: /birthday-calendar-template footer link",
     run: day11CalendarTemplate,
+  },
+  {
+    id: "plan-day12-email-reminders",
+    label: "Day 12: /birthday-email-reminders footer link",
+    run: day12EmailReminders,
   },
 ];
 

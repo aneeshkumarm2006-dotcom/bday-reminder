@@ -38,6 +38,13 @@ import {
   CAL_PATH,
   CAL_TITLE,
 } from "./birthday-calendar-template-page";
+import {
+  EMAIL_DESCRIPTION,
+  EMAIL_KEYWORDS,
+  EMAIL_LABEL,
+  EMAIL_PATH,
+  EMAIL_TITLE,
+} from "./birthday-email-reminders-page";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -642,10 +649,10 @@ export const DEFAULT_NAV: NavigationConfig = {
       {
         id: "footer-explore",
         title: "Explore",
-        // 30-day plan, Days 7, 8, 10 and 11: the countdown tool, the half
-        // birthday calculator, the birthday list template and the birthday
-        // calendar template sit right after the countdown app, each with its
-        // keyword as the link text.
+        // 30-day plan, Days 7, 8, 10, 11 and 12: the countdown tool, the half
+        // birthday calculator, the birthday list template, the birthday
+        // calendar template and the birthday email reminders page sit right
+        // after the countdown app, each with its keyword as the link text.
         links: SEO_LANDING_PAGES.map((page) => ({
           id: `f-${page.slug}`,
           label: page.label,
@@ -659,6 +666,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-half-birthday-calculator", label: HALF_LABEL, href: HALF_PATH },
                   { id: "f-birthday-list-template", label: LIST_LABEL, href: LIST_PATH },
                   { id: "f-birthday-calendar-template", label: CAL_LABEL, href: CAL_PATH },
+                  { id: "f-birthday-email-reminders", label: EMAIL_LABEL, href: EMAIL_PATH },
                 ]
               : [link],
           )
@@ -789,6 +797,15 @@ export const DEFAULT_PAGE_META: Record<string, PageMeta> = {
     canonical: CAL_PATH,
     sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
   },
+  // 30-day plan, Day 12: birthday email reminders. Title word for word.
+  [EMAIL_PATH]: {
+    ...emptyPageMeta(EMAIL_PATH),
+    title: EMAIL_TITLE,
+    description: EMAIL_DESCRIPTION,
+    keywords: [...EMAIL_KEYWORDS],
+    canonical: EMAIL_PATH,
+    sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
+  },
   // The keyword landing pages carry their brief's title and description as the
   // default. They're the site's second-most important URLs after the homepage,
   // hence the 0.8 priority; the SEO team can still override any of it.
@@ -913,7 +930,7 @@ export const DEFAULT_LEGAL: Record<LegalDocKey, LegalDoc> = {
       "<li>We never message the people you track on your behalf. The &ldquo;send greeting&rdquo; action opens <strong>your</strong> messaging app for you to send yourself.</li>",
       "</ul>",
       "<h2>Notifications</h2>",
-      "<p>We use third parties to deliver push and email, and (where enabled) SMS/WhatsApp. Those providers process only what&rsquo;s needed to deliver a message. SMS/WhatsApp is capped each month to keep the app free; past the cap, reminders fall back to push and email automatically.</p>",
+      "<p>We use third parties to deliver push and email, and (where enabled) SMS/WhatsApp. Those providers process only what&rsquo;s needed to deliver a message. SMS/WhatsApp is capped each month to keep the app free; past the cap, reminders fall back to push and email automatically. Want the email side explained? See <a href=\"/birthday-email-reminders\">birthday email reminders</a>.</p>",
       "<h2>Your control</h2>",
       "<ul>",
       "<li>You can edit or delete any person, event, or note at any time.</li>",

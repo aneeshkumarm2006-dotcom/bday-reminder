@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { SeoLandingPage } from "@/components/marketing/seo-landing";
+import { ToolLinkStrip } from "@/components/marketing/tool-link-strip";
 import { getSeoPageContent } from "@/lib/content/get";
 import { seoLandingMetadata } from "@/lib/content/metadata";
 
@@ -18,7 +19,7 @@ export default async function BirthdayAlarmRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["email-reminders"]} />} />
     </>
   );
 }
