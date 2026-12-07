@@ -28,6 +28,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   "birthday-countdown",
   "half-birthday-calculator",
   "birthday-list-template",
+  "birthday-calendar-template",
   // Authenticated app routes
   "dashboard",
   "people",

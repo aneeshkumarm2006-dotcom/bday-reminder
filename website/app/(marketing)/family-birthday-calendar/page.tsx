@@ -19,7 +19,7 @@ export default async function FamilyBirthdayCalendarRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["half-birthday", "list-template"]} />} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["half-birthday", "list-template", "calendar-template"]} />} />
     </>
   );
 }

@@ -1,18 +1,19 @@
-import { CalendarHeart, ListChecks, Timer } from "lucide-react";
+import { CalendarDays, CalendarHeart, ListChecks, Timer } from "lucide-react";
 import Link from "next/link";
 
 import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-countdown-page";
+import { CAL_LINK_TEXT, CAL_PATH } from "@/lib/content/birthday-calendar-template-page";
 import { LIST_FAMILY_LINK_TEXT, LIST_PATH } from "@/lib/content/birthday-list-template-page";
 import { HALF_LINK_TEXT, HALF_PATH } from "@/lib/content/half-birthday-page";
 
 /**
- * 30-day plan, Days 7, 8 and 10: the thin band that links related pages to the
+ * 30-day plan, Days 7, 8, 10 and 11: the thin band that links related pages to the
  * free tools, with each tool's keyword as the link text. Rendered from route
  * files (as `afterHero` on the keyword pages), so a saved layout in /seoteam
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template";
 
 const TOOL_LINKS = {
   countdown: {
@@ -36,6 +37,14 @@ const TOOL_LINKS = {
     text: LIST_FAMILY_LINK_TEXT,
     before: "Prefer paper? Print our free ",
     after: ", sorted by month.",
+  },
+  // Day 11: from /birthday-calendar and /family-birthday-calendar.
+  "calendar-template": {
+    Icon: CalendarDays,
+    href: CAL_PATH,
+    text: CAL_LINK_TEXT,
+    before: "Want one on the wall? Print our ",
+    after: ", one month per page.",
   },
 } as const;
 
