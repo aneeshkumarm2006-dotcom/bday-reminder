@@ -30,6 +30,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   "birthday-list-template",
   "birthday-calendar-template",
   "birthday-email-reminders",
+  "android",
   // Authenticated app routes
   "dashboard",
   "people",

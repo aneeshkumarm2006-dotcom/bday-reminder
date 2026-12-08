@@ -1,6 +1,7 @@
 import { COUNTDOWN_LABEL, COUNTDOWN_PATH } from "./birthday-countdown-page";
 import { CAL_LABEL, CAL_PATH } from "./birthday-calendar-template-page";
 import { EMAIL_LABEL, EMAIL_PATH } from "./birthday-email-reminders-page";
+import { ANDROID_LABEL, ANDROID_PATH } from "./android-page";
 import { LIST_LABEL, LIST_PATH } from "./birthday-list-template-page";
 import { HALF_LABEL, HALF_PATH } from "./half-birthday-page";
 import { SEO_LANDING_PAGES, SEO_LANDING_PATHS } from "./seo-pages";
@@ -55,6 +56,8 @@ export const STATIC_ROUTES: RegistryRoute[] = [
   { path: CAL_PATH, label: CAL_LABEL, kind: "static", absoluteTitle: true },
   // Day 12: birthday email reminders, same shape.
   { path: EMAIL_PATH, label: EMAIL_LABEL, kind: "static", absoluteTitle: true },
+  // Day 13: the Android app page, same shape.
+  { path: ANDROID_PATH, label: ANDROID_LABEL, kind: "static", absoluteTitle: true },
   { path: "/blog", label: "Blog index", kind: "static" },
   { path: "/contact", label: "Contact", kind: "static" },
   { path: "/privacy", label: "Privacy policy", kind: "static" },
@@ -74,6 +77,7 @@ export const GRAPH_ROUTES: string[] = [
   LIST_PATH,
   CAL_PATH,
   EMAIL_PATH,
+  ANDROID_PATH,
   "/blog",
   "/contact",
   "/privacy",

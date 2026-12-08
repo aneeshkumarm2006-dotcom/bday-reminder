@@ -19,7 +19,7 @@ export default async function BirthdayAlarmRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["email-reminders"]} />} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["email-reminders", "android"]} />} />
     </>
   );
 }
