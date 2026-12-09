@@ -39,7 +39,7 @@ export default async function BirthdayCalendarRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["countdown", "half-birthday", "calendar-template", "email-reminders"]} />} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["countdown", "half-birthday", "calendar-template", "email-reminders", "ios"]} />} />
     </>
   );
 }

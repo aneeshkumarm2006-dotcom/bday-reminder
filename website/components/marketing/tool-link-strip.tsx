@@ -5,17 +5,18 @@ import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-coun
 import { CAL_LINK_TEXT, CAL_PATH } from "@/lib/content/birthday-calendar-template-page";
 import { EMAIL_LINK_TEXT, EMAIL_PATH } from "@/lib/content/birthday-email-reminders-page";
 import { ANDROID_LINK_TEXT, ANDROID_PATH } from "@/lib/content/android-page";
+import { IOS_LINK_TEXT, IOS_PATH } from "@/lib/content/ios-page";
 import { LIST_FAMILY_LINK_TEXT, LIST_PATH } from "@/lib/content/birthday-list-template-page";
 import { HALF_LINK_TEXT, HALF_PATH } from "@/lib/content/half-birthday-page";
 
 /**
- * 30-day plan, Days 7, 8, 10, 11, 12 and 13: the thin band that links related pages to the
+ * 30-day plan, Days 7, 8, 10, 11, 12, 13 and 14: the thin band that links related pages to the
  * free tools, with each tool's keyword as the link text. Rendered from route
  * files (as `afterHero` on the keyword pages), so a saved layout in /seoteam
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios";
 
 const TOOL_LINKS = {
   countdown: {
@@ -62,6 +63,14 @@ const TOOL_LINKS = {
     href: ANDROID_PATH,
     text: ANDROID_LINK_TEXT,
     before: "On a Pixel or Galaxy? Get the free ",
+    after: ", with a home screen widget.",
+  },
+  // Day 14: from /free, /birthday-calendar and /birthday-countdown-app.
+  ios: {
+    Icon: Smartphone,
+    href: IOS_PATH,
+    text: IOS_LINK_TEXT,
+    before: "On an iPhone? Get the free ",
     after: ", with a home screen widget.",
   },
 } as const;

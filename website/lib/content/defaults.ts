@@ -52,6 +52,7 @@ import {
   ANDROID_PATH,
   ANDROID_TITLE,
 } from "./android-page";
+import { IOS_DESCRIPTION, IOS_KEYWORDS, IOS_LABEL, IOS_PATH, IOS_TITLE } from "./ios-page";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -656,11 +657,11 @@ export const DEFAULT_NAV: NavigationConfig = {
       {
         id: "footer-explore",
         title: "Explore",
-        // 30-day plan, Days 7, 8, 10, 11, 12 and 13: the countdown tool, the
-        // half birthday calculator, the birthday list template, the birthday
-        // calendar template, the birthday email reminders page and the Android
-        // app page sit right after the countdown app, each with its keyword as
-        // the link text.
+        // 30-day plan, Days 7, 8, 10, 11, 12, 13 and 14: the countdown tool,
+        // the half birthday calculator, the birthday list template, the
+        // birthday calendar template, the birthday email reminders page, the
+        // Android app page and the iPhone app page sit right after the
+        // countdown app, each with its keyword as the link text.
         links: SEO_LANDING_PAGES.map((page) => ({
           id: `f-${page.slug}`,
           label: page.label,
@@ -676,6 +677,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-birthday-calendar-template", label: CAL_LABEL, href: CAL_PATH },
                   { id: "f-birthday-email-reminders", label: EMAIL_LABEL, href: EMAIL_PATH },
                   { id: "f-android", label: ANDROID_LABEL, href: ANDROID_PATH },
+                  { id: "f-ios", label: IOS_LABEL, href: IOS_PATH },
                 ]
               : [link],
           )
@@ -822,6 +824,15 @@ export const DEFAULT_PAGE_META: Record<string, PageMeta> = {
     description: ANDROID_DESCRIPTION,
     keywords: [...ANDROID_KEYWORDS],
     canonical: ANDROID_PATH,
+    sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
+  },
+  // 30-day plan, Day 14: birthday app for iPhone. Title word for word.
+  [IOS_PATH]: {
+    ...emptyPageMeta(IOS_PATH),
+    title: IOS_TITLE,
+    description: IOS_DESCRIPTION,
+    keywords: [...IOS_KEYWORDS],
+    canonical: IOS_PATH,
     sitemap: { exclude: false, changeFrequency: "monthly", priority: 0.8 },
   },
   // The keyword landing pages carry their brief's title and description as the

@@ -19,7 +19,7 @@ export default async function FreeRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["email-reminders", "android"]} />} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["email-reminders", "android", "ios"]} />} />
     </>
   );
 }

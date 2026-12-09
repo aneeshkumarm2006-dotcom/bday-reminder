@@ -58,6 +58,7 @@ import { addListTemplateToFooter } from "../lib/content/migrations/plan-day10";
 import { addCalendarTemplateToFooter } from "../lib/content/migrations/plan-day11";
 import { addEmailRemindersToFooter } from "../lib/content/migrations/plan-day12";
 import { addAndroidToFooter } from "../lib/content/migrations/plan-day13";
+import { addIosToFooter } from "../lib/content/migrations/plan-day14";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -524,6 +525,25 @@ async function day13Android(): Promise<number> {
 }
 
 /**
+ * Day 14: the new /ios page. Same as Day 13: only a saved navigation's footer.
+ */
+async function day14Ios(): Promise<number> {
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return 0;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next, changes } = addIosToFooter(before as never);
+  report("Navigation", changes);
+  if (APPLY && changes.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 14: footer link to /ios");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: next.footer } });
+  }
+  return changes.length;
+}
+
+/**
  * Day 9: the new "what is a half birthday" post, published at its plan URL.
  * If a post already uses the slug it's brought in line instead (revision
  * first), so nothing is duplicated. Throws on a database error, so the step
@@ -654,6 +674,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day13-android",
     label: "Day 13: /android footer link",
     run: day13Android,
+  },
+  {
+    id: "plan-day14-ios",
+    label: "Day 14: /ios footer link",
+    run: day14Ios,
   },
 ];
 

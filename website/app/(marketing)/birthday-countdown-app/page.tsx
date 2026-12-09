@@ -23,7 +23,7 @@ export default async function BirthdayCountdownAppRoute() {
       <SeoLandingPage page={page} afterHero={
           <>
             <CountdownToolLink />
-            <ToolLinkStrip tools={["android"]} />
+            <ToolLinkStrip tools={["android", "ios"]} />
           </>
         } />
     </>
