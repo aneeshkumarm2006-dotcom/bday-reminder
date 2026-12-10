@@ -53,6 +53,7 @@ import {
   ANDROID_TITLE,
 } from "./android-page";
 import { IOS_DESCRIPTION, IOS_KEYWORDS, IOS_LABEL, IOS_PATH, IOS_TITLE } from "./ios-page";
+import { DAY15_LABEL, DAY15_PATH } from "./migrations/plan-day15";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -657,11 +658,12 @@ export const DEFAULT_NAV: NavigationConfig = {
       {
         id: "footer-explore",
         title: "Explore",
-        // 30-day plan, Days 7, 8, 10, 11, 12, 13 and 14: the countdown tool,
-        // the half birthday calculator, the birthday list template, the
+        // 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the countdown
+        // tool, the half birthday calculator, the birthday list template, the
         // birthday calendar template, the birthday email reminders page, the
-        // Android app page and the iPhone app page sit right after the
-        // countdown app, each with its keyword as the link text.
+        // Android app page, the iPhone app page and the iPhone calendar post
+        // sit right after the countdown app, each with its keyword as the link
+        // text.
         links: SEO_LANDING_PAGES.map((page) => ({
           id: `f-${page.slug}`,
           label: page.label,
@@ -678,6 +680,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-birthday-email-reminders", label: EMAIL_LABEL, href: EMAIL_PATH },
                   { id: "f-android", label: ANDROID_LABEL, href: ANDROID_PATH },
                   { id: "f-ios", label: IOS_LABEL, href: IOS_PATH },
+                  { id: "f-iphone-calendar-post", label: DAY15_LABEL, href: DAY15_PATH },
                 ]
               : [link],
           )

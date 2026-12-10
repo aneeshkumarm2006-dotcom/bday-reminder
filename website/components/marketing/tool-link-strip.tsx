@@ -1,4 +1,4 @@
-import { CalendarDays, CalendarHeart, ListChecks, Mail, Smartphone, Timer } from "lucide-react";
+import { CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, Smartphone, Timer } from "lucide-react";
 import Link from "next/link";
 
 import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-countdown-page";
@@ -8,15 +8,16 @@ import { ANDROID_LINK_TEXT, ANDROID_PATH } from "@/lib/content/android-page";
 import { IOS_LINK_TEXT, IOS_PATH } from "@/lib/content/ios-page";
 import { LIST_FAMILY_LINK_TEXT, LIST_PATH } from "@/lib/content/birthday-list-template-page";
 import { HALF_LINK_TEXT, HALF_PATH } from "@/lib/content/half-birthday-page";
+import { DAY15_LINK_TEXT, DAY15_PATH } from "@/lib/content/migrations/plan-day15";
 
 /**
- * 30-day plan, Days 7, 8, 10, 11, 12, 13 and 14: the thin band that links related pages to the
+ * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
  * free tools, with each tool's keyword as the link text. Rendered from route
  * files (as `afterHero` on the keyword pages), so a saved layout in /seoteam
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post";
 
 const TOOL_LINKS = {
   countdown: {
@@ -72,6 +73,14 @@ const TOOL_LINKS = {
     text: IOS_LINK_TEXT,
     before: "On an iPhone? Get the free ",
     after: ", with a home screen widget.",
+  },
+  // Day 15: from /ios, /free and /birthday-calendar, to the blog post.
+  "iphone-calendar-post": {
+    Icon: CalendarPlus,
+    href: DAY15_PATH,
+    text: DAY15_LINK_TEXT,
+    before: "Birthdays missing from your iPhone Calendar? See ",
+    after: ", step by step.",
   },
 } as const;
 

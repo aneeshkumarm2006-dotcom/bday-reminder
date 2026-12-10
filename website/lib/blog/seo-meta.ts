@@ -41,10 +41,11 @@ const DANGLING = /[\s,;:.–—\-|/&]+$/;
 /**
  * Title tags set by the 30-day plan (kept within 60 characters). They're used
  * as written, without the sitewide suffix, because the suffix would push them
- * past 60 characters. Day 9's is 59.
+ * past 60 characters. Day 9's is 59, and so is Day 15's.
  */
 export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
   "What Is a Half Birthday? Meaning, How to Find It + 20 Ideas",
+  "How to Add Birthdays to iPhone Calendar (and Get Reminders)",
 ]);
 
 /** The metadata `title` shape: a bare string lets Next append the sitewide template. */

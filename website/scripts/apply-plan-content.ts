@@ -59,6 +59,12 @@ import { addCalendarTemplateToFooter } from "../lib/content/migrations/plan-day1
 import { addEmailRemindersToFooter } from "../lib/content/migrations/plan-day12";
 import { addAndroidToFooter } from "../lib/content/migrations/plan-day13";
 import { addIosToFooter } from "../lib/content/migrations/plan-day14";
+import {
+  DAY15_PATH,
+  DAY15_SLUG,
+  addIphoneCalendarPostToFooter,
+  buildDay15Post,
+} from "../lib/content/migrations/plan-day15";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -565,6 +571,45 @@ async function day9HalfBirthdayPost(): Promise<number> {
   return changes.length;
 }
 
+/**
+ * Day 15: the new "how to add birthdays on iPhone calendar" post, published at
+ * its plan URL, plus its footer link in a saved navigation. If a post already
+ * uses the slug it's brought in line instead (revision first), so nothing is
+ * duplicated. Throws on a database error, so the step isn't marked done and
+ * the next build tries again.
+ */
+async function day15IphoneCalendarPost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY15_SLUG }).lean();
+  const { next, changes } = buildDay15Post(existing, new Date());
+  report(`Post ${DAY15_PATH}`, changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    const summary = "30-day plan Day 15: how to add birthdays on iPhone calendar post";
+    if (existing) {
+      await record("post", String(existing._id), existing, summary);
+      await Post.updateOne({ _id: existing._id }, { $set: next });
+    } else {
+      const created = await Post.create(next);
+      await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+    }
+  }
+
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return total;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next: navNext, changes: navChanges } = addIphoneCalendarPostToFooter(before as never);
+  report("Navigation", navChanges);
+  total += navChanges.length;
+  if (APPLY && navChanges.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 15: footer link to the iPhone calendar post");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: navNext.footer } });
+  }
+  return total;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -679,6 +724,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day14-ios",
     label: "Day 14: /ios footer link",
     run: day14Ios,
+  },
+  {
+    id: "plan-day15-iphone-calendar-post",
+    label: "Day 15: /blog/how-to-add-birthdays-to-iphone-calendar post and footer link",
+    run: day15IphoneCalendarPost,
   },
 ];
 
