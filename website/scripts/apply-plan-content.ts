@@ -65,6 +65,7 @@ import {
   addIphoneCalendarPostToFooter,
   buildDay15Post,
 } from "../lib/content/migrations/plan-day15";
+import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -610,6 +611,22 @@ async function day15IphoneCalendarPost(): Promise<number> {
   return total;
 }
 
+/**
+ * Day 15 follow-up: swap the post's body for the humanized copy, only when the
+ * saved body is still the one Day 15 wrote (a revision is saved first).
+ */
+async function day15HumanizePost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY15_SLUG }).lean();
+  if (!existing) throw new Error(`Day 15: no post at ${DAY15_PATH}`);
+  const { body, changes } = humanizeDay15Post(existing);
+  report(`Post ${DAY15_PATH}`, changes);
+  if (APPLY && body !== null) {
+    await record("post", String(existing._id), existing, "30-day plan Day 15: humanized post copy");
+    await Post.updateOne({ _id: existing._id }, { $set: { body } });
+  }
+  return changes.length;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -729,6 +746,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day15-iphone-calendar-post",
     label: "Day 15: /blog/how-to-add-birthdays-to-iphone-calendar post and footer link",
     run: day15IphoneCalendarPost,
+  },
+  {
+    id: "plan-day15-humanize-post",
+    label: "Day 15: humanize the iPhone calendar post copy",
+    run: day15HumanizePost,
   },
 ];
 

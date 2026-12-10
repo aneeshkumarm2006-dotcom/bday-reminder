@@ -48,19 +48,19 @@ export const DAY15_LABEL = "How to add birthdays on iPhone calendar";
 export const DAY15_FAQ = [
   {
     q: "How do I add birthdays on iPhone calendar?",
-    a: "Save the birthday on the contact in Contacts: tap the contact, then tap Edit. Then open Calendar, tap the Calendars button and tap Birthdays.",
+    a: "Open Contacts, tap the contact, tap Edit, enter the birthday and tap Done. Then open Calendar, tap the Calendars button and tap Birthdays.",
   },
   {
-    q: "How do I get a birthday reminder in iPhone?",
-    a: "Open Settings, tap Apps, tap Calendar, tap Default Alert Times, tap Birthdays and choose an option. For a reminder of your own, make one in the Reminders app.",
+    q: "How do I turn on a birthday reminder in iPhone Calendar?",
+    a: "Open Settings, tap Apps, tap Calendar, tap Default Alert Times, tap Birthdays and choose an option. If you want a reminder of your own, make one in the Reminders app.",
   },
   {
     q: "How do I set reminders for birthdays on iPhone?",
-    a: "Open Reminders, tap New Reminder, enter the title, date and time, then tap Done. Add an Early Reminder under Edit Details to get a heads-up days before.",
+    a: "Open Reminders, tap New Reminder, enter the title, date and time, then tap Done. For a heads-up days ahead, add an Early Reminder under Edit Details.",
   },
   {
     q: "Is there a free iPhone birthday reminder app?",
-    a: "Yes. Circle the date is free on the App Store, with no ads and no paid tier. It imports birthdays from Contacts and sends reminders at the time you choose.",
+    a: "Yes. Circle the date is free on the App Store, with no ads and no paid tier. It imports the birthdays saved in Contacts and sends reminders at the time you choose.",
   },
 ];
 
@@ -71,7 +71,7 @@ export const DAY15_BODY = [
   // Recipe item 3: the first two sentences answer the search.
   "<p>To add birthdays to your iPhone calendar, save each birthday on the person's contact card, then switch on the Birthdays calendar in the Calendar app. For a reminder, set the alert time for birthdays in Settings or make one of your own in the Reminders app.</p>",
   "<h2>What to set up on your iPhone</h2>",
-  "<p>Here's the setup at a glance. The steps for each row follow.</p>",
+  "<p>The first two rows get birthdays into Calendar. The other three are about reminders.</p>",
   "<table><thead><tr><th>Step</th><th>Where on iPhone</th><th>What you get</th></tr></thead><tbody>",
   row(["Save the birthday", "Contacts app: tap the contact, then Edit", "The date sits on the contact card"]),
   row(["Show it in Calendar", "Calendar app: Calendars button, then Birthdays", "Birthdays from Contacts appear with your events"]),
@@ -80,27 +80,27 @@ export const DAY15_BODY = [
   row(["Hand it to an app", "Circle the date, free on the App Store", "Reminders days ahead, a home screen widget and import from Contacts"]),
   "</tbody></table>",
   "<h2>Add a birthday to a contact on iPhone</h2>",
-  "<p>Open the Contacts app and tap the contact. Tap Edit, add the birthday with the rest of their details, then tap Done. For your own birthday, tap My Card at the top, then tap Edit. A contact with no birthday saved has nothing to show in Calendar, so fill it in for the people you care about.</p>",
+  "<p>Open the Contacts app and tap the contact. Tap Edit, add the birthday with the rest of their details, then tap Done. For your own birthday, tap My Card at the top, then tap Edit. No birthday on the card means nothing in Calendar, so fill it in for anyone you don't want to miss.</p>",
   "<h2>Show birthdays in your iPhone calendar</h2>",
   "<ol><li>Open the Calendar app.</li><li>Tap the Calendars button.</li><li>Tap Birthdays to include birthdays from Contacts with your events.</li></ol>",
-  '<p>That brings the birthdays saved in Contacts into Calendar, next to everything else you have planned. Want a calendar that also nudges you ahead of time? Try our <a href="/birthday-calendar">online birthday calendar</a>.</p>',
+  '<p>Birthdays from Contacts now sit in Calendar with your other events. Want one that reminds you days ahead as well? Try our <a href="/birthday-calendar">online birthday calendar</a>.</p>',
   "<h2>Turn on a birthday reminder in iPhone Calendar</h2>",
   "<ol><li>Open Settings, tap Apps, then tap Calendar.</li><li>Tap Default Alert Times.</li><li>Tap Birthdays, then choose an option.</li></ol>",
-  "<p>Pick the option that gives you enough notice. If a birthday needs more lead time, say for mailing a gift, make a separate reminder for it.</p>",
+  "<p>Pick the timing you want. A birthday that needs more lead time, such as a gift you have to mail, gets a reminder of its own (next section).</p>",
   "<h2>How to set reminders for birthdays on iPhone</h2>",
-  "<p>Open the Reminders app, tap New Reminder, then enter the title, date and time. Tap Done. To have it come back, tap the reminder, tap Edit Details, turn on Date or Time, tap Repeat and choose the frequency. For advance notice, tap Edit Details, tap Early Reminder and choose when, such as 2 days before.</p>",
-  "<p>A reminder with a due date also shows up as an all-day event in Calendar. To see scheduled reminders there, tap the Calendars button and select Scheduled Reminders.</p>",
+  "<p>Open the Reminders app, tap New Reminder, and enter a title, date and time. Tap Done. Want it to come back? Tap the reminder, tap Edit Details, turn on Date or Time, tap Repeat and choose the frequency. Want advance notice? Tap Edit Details, tap Early Reminder and choose a time such as 2 days before.</p>",
+  "<p>A reminder with a due date shows in Calendar as an all-day event. To see your scheduled reminders there, tap the Calendars button and select Scheduled Reminders.</p>",
   "<h2>An iPhone birthday reminder app that does the setup for you</h2>",
-  '<p>The built-in route costs nothing. An app is worth a look if you want reminders days ahead for everyone, without setting them up one by one. Circle the date is our free <a href="/ios">birthday app for iPhone</a>. It imports every contact that has a birthday saved, shows a preview with duplicates flagged, and sends push reminders at the time you choose: the day itself, 1 day, 3 days, 1 week or 2 weeks before, or a custom number of days. New accounts start with the day itself and a week before, at 9:00 AM your time. When iPhone asks about notifications, say yes, or the pushes can\'t reach you.</p>',
-  '<p>A home screen widget lists your next birthdays. There are no ads and no paid tier. To see the dates in Apple Calendar too, open Settings in the app, go to Calendar sync and copy the subscribe link. You can also <a href="/signup">start free on the web</a>, or read more about the <a href="/free">free birthday reminder app</a>.</p>',
+  '<p>The built-in route is free. If you want reminders days ahead for everyone without setting each one up, use an app. Ours is Circle the date, a free <a href="/ios">birthday app for iPhone</a>. It imports every contact with a birthday saved and shows a preview first, with duplicates flagged. Reminders arrive as push notifications at the time you choose: the day itself, 1 day, 3 days, 1 week or 2 weeks before, or a custom number of days. New accounts start with the day itself and a week before, at 9:00 AM your time. When iPhone asks about notifications, say yes, or the pushes can\'t reach you.</p>',
+  '<p>A home screen widget lists your next birthdays, and there are no ads or paid tier. Want the dates in Apple Calendar as well? Open Settings in the app, go to Calendar sync and copy the subscribe link. You can also <a href="/signup">start free on the web</a>, or read about the <a href="/free">free birthday reminder app</a>.</p>',
   "<h2>Two quick examples</h2>",
-  "<p>Say your sister's birthday is March 14. Add it in Contacts, turn on Birthdays in Calendar, and the birthday appears on March 14. To hear about it sooner, make a reminder for March 14 in Reminders and set Early Reminder to 2 days before. That gives you a nudge on March 12.</p>",
-  "<p>The same birthday in Circle the date, with the default settings, gets a push on March 7 at 9:00 AM and another on March 14. No reminder to build, because the defaults apply to everyone you add.</p>",
+  "<p>Say your sister's birthday is March 14. Add it in Contacts, turn on Birthdays in Calendar, and March 14 shows her birthday. Want to hear about it sooner? Make a reminder dated March 14 in Reminders and set Early Reminder to 2 days before. Your nudge comes on March 12.</p>",
+  "<p>Circle the date does the same job on its own. With the default settings, that birthday gets a push on March 7 at 9:00 AM and another on March 14. There's no reminder to build, since the defaults apply to everyone you add.</p>",
   "<h2>Birthdays on February 29</h2>",
-  "<p>In years with no leap day, Circle the date uses February 28 for a February 29 birthday. Switch that person to March 1 or to leap years only if you'd rather.</p>",
+  "<p>In years with no leap day, Circle the date falls back to February 28 for a February 29 birthday. You can switch that person to March 1, or to leap years only.</p>",
   "<h2>How to add birthdays on iPhone calendar FAQ</h2>",
   ...DAY15_FAQ.map((item) => `<h3>${item.q}</h3><p>${item.a}</p>`),
-  '<p>Rather skip the setup? <a href="/signup">Set up free birthday reminders</a> for everyone on your list.</p>',
+  '<p>Prefer not to set up each alert by hand? <a href="/signup">Set up free birthday reminders</a> and choose your lead times once.</p>',
 ].join("");
 
 const MARKER = "save each birthday on the person's contact card";
