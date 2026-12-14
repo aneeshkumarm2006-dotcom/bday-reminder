@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Brand } from "@/components/brand";
@@ -100,9 +101,26 @@ export function SiteFooter({
         )}
       </div>
       <div className="border-t border-border-subtle">
-        <p className="mx-auto w-full max-w-5xl px-5 py-4 text-xs text-ink-muted">
-          {legalLine}
-        </p>
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 py-5 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>{legalLine}</p>
+          <a
+            href="https://www.davnoot.com"
+            target="_blank"
+            rel="noopener"
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] transition-colors hover:text-ink"
+          >
+            <span>Digital Marketing by</span>
+            {/* White mark: inverted to black on the light theme. */}
+            <Image
+              src="/brand/davnoot-mark-white.png"
+              alt=""
+              width={40}
+              height={22}
+              className="h-[22px] w-auto opacity-90 invert transition-opacity group-hover:opacity-100 dark:invert-0"
+            />
+            <span className="font-semibold text-ink">Davnoot</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
