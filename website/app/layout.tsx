@@ -95,7 +95,11 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(favicon ? { icons: { icon: favicon, shortcut: favicon, apple: favicon } } : {}),
     verification: {
       ...(seo.verification.google ? { google: seo.verification.google } : {}),
-      ...(seo.verification.bing ? { other: { "msvalidate.01": seo.verification.bing } } : {}),
+      other: {
+        // ChatGPT business profile (chatgpt.com/business-hub).
+        "business-profile-verification": "bR4JNWuTS675LgdgCOYSWb_dZCwTzcihtPBPM-5G1z4",
+        ...(seo.verification.bing ? { "msvalidate.01": seo.verification.bing } : {}),
+      },
       ...(seo.verification.pinterest ? { pinterest: seo.verification.pinterest } : {}),
     },
   };
