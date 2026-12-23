@@ -18,9 +18,9 @@ export const birthdayTrackerPrintablePage: SeoLandingPageSource = {
   slug: "birthday-tracker-printable",
   label: "Printable birthday tracker",
   blurb: "A free one-page PDF: twelve months, filled in by hand, pinned where you'll see it.",
-  title: "Free Printable Birthday Tracker | Birthday Reminders",
+  title: "Birthday Tracker Printable: Free PDF | Birthday Reminders",
   description:
-    "Download a free printable birthday tracker to log every birthday in one place — or skip the paper and let Birthday Reminders remind you automatically.",
+    "Download a free printable birthday tracker: one page for the whole year. Print the PDF, or let Birthday Reminders remind you automatically.",
   keywords: [
     "birthday tracker printable",
     "printable birthday tracker",

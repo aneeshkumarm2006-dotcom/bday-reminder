@@ -1,5 +1,6 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { CircleIcon } from "@/components/circle-icon";
 import {
@@ -114,7 +115,7 @@ export interface FeatureRowContent {
 export interface FeatureCardContent {
   icon: string;
   title: string;
-  body: string;
+  body: ReactNode;
   /** Landing cards have none; SEO pages carry the brief's bullets through. */
   points?: string[];
 }
@@ -331,6 +332,23 @@ export function ValueProp({ content }: { content: ValuePropSectionContent }) {
 
 /* --------------------------------- features ------------------------------- */
 
+const FAMILY_CALENDAR = "family birthday calendar";
+
+/** Links the words "family birthday calendar" to that page; the copy stays as saved in /seoteam. */
+export function linkFamilyCalendar(body: string): ReactNode {
+  const at = body.indexOf(FAMILY_CALENDAR);
+  if (at === -1) return body;
+  return (
+    <>
+      {body.slice(0, at)}
+      <Link href="/family-birthday-calendar" className="font-medium text-biro underline underline-offset-4">
+        {FAMILY_CALENDAR}
+      </Link>
+      {body.slice(at + FAMILY_CALENDAR.length)}
+    </>
+  );
+}
+
 export function Features({ content }: { content: FeaturesSectionContent }) {
   return (
     <section
@@ -356,7 +374,7 @@ export function Features({ content }: { content: FeaturesSectionContent }) {
         <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {content.cards.map((card) => (
             <Reveal key={card.id}>
-              <FeatureCardBlock card={card} />
+              <FeatureCardBlock card={{ ...card, body: linkFamilyCalendar(card.body) }} />
             </Reveal>
           ))}
         </div>

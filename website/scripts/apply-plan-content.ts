@@ -66,6 +66,7 @@ import {
   buildDay15Post,
 } from "../lib/content/migrations/plan-day15";
 import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
+import { PRINTABLE_PATH, PRINTABLE_SLUG, migratePrintableMeta } from "../lib/content/migrations/printable-tracker-meta";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
 import { Post } from "../lib/blog/models";
 import { migrateDay1Tagline } from "../lib/content/migrations/plan-day1-tagline";
@@ -751,6 +752,13 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day15-humanize-post",
     label: "Day 15: humanize the iPhone calendar post copy",
     run: day15HumanizePost,
+  },
+  {
+    id: "printable-tracker-meta-2026-12",
+    label: "/birthday-tracker-printable title and description",
+    run: async () =>
+      (await pageMeta(PRINTABLE_PATH, migratePrintableMeta, "Printable tracker: shorter title and description")) +
+      (await seoPage(PRINTABLE_SLUG, migratePrintableMeta, "Printable tracker: shorter title and description")),
   },
 ];
 
