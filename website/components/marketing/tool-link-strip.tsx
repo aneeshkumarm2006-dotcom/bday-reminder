@@ -9,6 +9,7 @@ import { IOS_LINK_TEXT, IOS_PATH } from "@/lib/content/ios-page";
 import { LIST_FAMILY_LINK_TEXT, LIST_PATH } from "@/lib/content/birthday-list-template-page";
 import { HALF_LINK_TEXT, HALF_PATH } from "@/lib/content/half-birthday-page";
 import { DAY15_LINK_TEXT, DAY15_PATH } from "@/lib/content/migrations/plan-day15";
+import { DAY16_LINK_TEXT, DAY16_PATH } from "@/lib/content/migrations/plan-day16";
 
 /**
  * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
@@ -17,7 +18,7 @@ import { DAY15_LINK_TEXT, DAY15_PATH } from "@/lib/content/migrations/plan-day15
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post";
 
 const TOOL_LINKS = {
   countdown: {
@@ -81,6 +82,14 @@ const TOOL_LINKS = {
     text: DAY15_LINK_TEXT,
     before: "Birthdays missing from your iPhone Calendar? See ",
     after: ", step by step.",
+  },
+  // Day 16: from /android, /free and /birthday-calendar, to the blog post.
+  "google-calendar-post": {
+    Icon: CalendarPlus,
+    href: DAY16_PATH,
+    text: DAY16_LINK_TEXT,
+    before: "Use Google Calendar? Here is how to set a ",
+    after: ".",
   },
 } as const;
 

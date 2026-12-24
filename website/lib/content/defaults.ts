@@ -54,6 +54,7 @@ import {
 } from "./android-page";
 import { IOS_DESCRIPTION, IOS_KEYWORDS, IOS_LABEL, IOS_PATH, IOS_TITLE } from "./ios-page";
 import { DAY15_LABEL, DAY15_PATH } from "./migrations/plan-day15";
+import { DAY16_LABEL, DAY16_PATH } from "./migrations/plan-day16";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -681,6 +682,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-android", label: ANDROID_LABEL, href: ANDROID_PATH },
                   { id: "f-ios", label: IOS_LABEL, href: IOS_PATH },
                   { id: "f-iphone-calendar-post", label: DAY15_LABEL, href: DAY15_PATH },
+                  { id: "f-google-calendar-post", label: DAY16_LABEL, href: DAY16_PATH },
                 ]
               : [link],
           )

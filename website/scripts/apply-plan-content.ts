@@ -65,6 +65,12 @@ import {
   addIphoneCalendarPostToFooter,
   buildDay15Post,
 } from "../lib/content/migrations/plan-day15";
+import {
+  DAY16_PATH,
+  DAY16_SLUG,
+  addGoogleCalendarPostToFooter,
+  buildDay16Post,
+} from "../lib/content/migrations/plan-day16";
 import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
 import { PRINTABLE_PATH, PRINTABLE_SLUG, migratePrintableMeta } from "../lib/content/migrations/printable-tracker-meta";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
@@ -612,6 +618,39 @@ async function day15IphoneCalendarPost(): Promise<number> {
   return total;
 }
 
+/** Day 16: the Google Calendar birthday reminder post, same handling as Day 15. */
+async function day16GoogleCalendarPost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY16_SLUG }).lean();
+  const { next, changes } = buildDay16Post(existing, new Date());
+  report(`Post ${DAY16_PATH}`, changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    const summary = "30-day plan Day 16: birthday reminder in Google Calendar post";
+    if (existing) {
+      await record("post", String(existing._id), existing, summary);
+      await Post.updateOne({ _id: existing._id }, { $set: next });
+    } else {
+      const created = await Post.create(next);
+      await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+    }
+  }
+
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return total;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next: navNext, changes: navChanges } = addGoogleCalendarPostToFooter(before as never);
+  report("Navigation", navChanges);
+  total += navChanges.length;
+  if (APPLY && navChanges.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 16: footer link to the Google Calendar post");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: navNext.footer } });
+  }
+  return total;
+}
+
 /**
  * Day 15 follow-up: swap the post's body for the humanized copy, only when the
  * saved body is still the one Day 15 wrote (a revision is saved first).
@@ -752,6 +791,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day15-humanize-post",
     label: "Day 15: humanize the iPhone calendar post copy",
     run: day15HumanizePost,
+  },
+  {
+    id: "plan-day16-google-calendar-post",
+    label: "Day 16: /blog/google-calendar-birthday-reminders post and footer link",
+    run: day16GoogleCalendarPost,
   },
   {
     id: "printable-tracker-meta-2026-12",

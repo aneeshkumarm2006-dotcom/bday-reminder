@@ -6,6 +6,7 @@ import { Faq } from "@/components/marketing/landing-sections";
 import { PageGraph } from "@/components/page-graph";
 import { buttonVariants } from "@/components/ui/button";
 import { StoreBadge } from "@/components/marketing/store-badges";
+import { ToolLinkStrip } from "@/components/marketing/tool-link-strip";
 import {
   ANDROID_CTA,
   ANDROID_CTA_HREF,
@@ -77,6 +78,9 @@ export default async function AndroidRoute() {
           </div>
         </div>
       </section>
+
+      {/* 30-day plan, Day 16: points at the Google Calendar birthday post. */}
+      <ToolLinkStrip tools={["google-calendar-post"]} />
 
       <section className="mx-auto w-full max-w-2xl px-5 py-12">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
