@@ -85,9 +85,6 @@ describe("site settings schema", () => {
         .success,
     ).toBe(false);
     expect(
-      siteSettingsSchema.safeParse({ analytics: { metaPixelId: "not-a-number" } }).success,
-    ).toBe(false);
-    expect(
       siteSettingsSchema.safeParse({ analytics: { clarityProjectId: '"); alert(1); ("' } })
         .success,
     ).toBe(false);
@@ -98,12 +95,16 @@ describe("site settings schema", () => {
       analytics: {
         ga4MeasurementId: "G-ABC123",
         gtmContainerId: "GTM-XYZ789",
-        metaPixelId: "123456789012",
         clarityProjectId: "zcll4egsnf",
       },
     });
     expect(parsed.analytics.ga4MeasurementId).toBe("G-ABC123");
     expect(parsed.analytics.clarityProjectId).toBe("zcll4egsnf");
+  });
+
+  it("drops a Meta Pixel ID, which this site must never load", () => {
+    const parsed = siteSettingsSchema.parse({ analytics: { metaPixelId: "123456789012" } });
+    expect(parsed.analytics).not.toHaveProperty("metaPixelId");
   });
 
   it("normalizes extra robots disallow paths", () => {

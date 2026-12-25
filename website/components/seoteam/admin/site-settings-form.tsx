@@ -589,13 +589,6 @@ export function SiteSettingsForm({ initial }: { initial: SiteSettings }) {
           />
         </FieldGrid>
         <TextRow
-          label="Meta Pixel ID"
-          value={draft.analytics.metaPixelId}
-          placeholder="123456789012345"
-          helper="Optional. Digits only."
-          onChange={(metaPixelId) => patch("analytics", { ...draft.analytics, metaPixelId })}
-        />
-        <TextRow
           label="Microsoft Clarity project ID"
           value={draft.analytics.clarityProjectId}
           placeholder="zcll4egsnf"

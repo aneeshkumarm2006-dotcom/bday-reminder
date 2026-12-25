@@ -405,14 +405,6 @@ export const siteSettingsSchema = z.object({
           message: "A GTM container ID looks like GTM-XXXXXX.",
         })
         .default(""),
-      metaPixelId: z
-        .string()
-        .trim()
-        .max(40)
-        .refine((v) => v === "" || /^\d{8,20}$/.test(v), {
-          message: "A Meta Pixel ID is a 8–20 digit number.",
-        })
-        .default(""),
       clarityProjectId: z
         .string()
         .trim()

@@ -403,7 +403,6 @@ export interface SiteSettings {
   analytics: {
     ga4MeasurementId: string;
     gtmContainerId: string;
-    metaPixelId: string;
     /** Microsoft Clarity project ID (the `i` in Clarity's snippet). */
     clarityProjectId: string;
   };

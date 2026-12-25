@@ -28,7 +28,6 @@ function safeId(value: string, pattern: RegExp): string | null {
 export function AnalyticsScripts({ analytics }: { analytics: SiteSettings["analytics"] }) {
   const ga4 = safeId(analytics.ga4MeasurementId, /^G-[A-Z0-9]+$/i);
   const gtm = safeId(analytics.gtmContainerId, /^GTM-[A-Z0-9]+$/i);
-  const pixel = safeId(analytics.metaPixelId, /^\d{8,20}$/);
   const clarity = safeId(analytics.clarityProjectId, /^[a-z0-9]{6,20}$/i);
 
   return (
@@ -75,23 +74,6 @@ export function AnalyticsScripts({ analytics }: { analytics: SiteSettings["analy
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','${gtm}');
-          `}
-        </Script>
-      )}
-
-      {pixel && (
-        <Script id="meta-pixel" strategy="afterInteractive">
-          {`
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window,document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${pixel}');
-            fbq('track', 'PageView');
           `}
         </Script>
       )}

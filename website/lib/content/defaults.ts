@@ -182,7 +182,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   analytics: {
     ga4MeasurementId: DEFAULT_GA_MEASUREMENT_ID,
     gtmContainerId: "",
-    metaPixelId: "",
     clarityProjectId: DEFAULT_CLARITY_PROJECT_ID,
   },
   socials: [],
