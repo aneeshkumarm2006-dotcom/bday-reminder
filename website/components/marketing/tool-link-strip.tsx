@@ -1,4 +1,4 @@
-import { CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, Smartphone, Timer } from "lucide-react";
+import { BellRing, CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, Smartphone, Timer } from "lucide-react";
 import Link from "next/link";
 
 import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-countdown-page";
@@ -10,6 +10,7 @@ import { LIST_FAMILY_LINK_TEXT, LIST_PATH } from "@/lib/content/birthday-list-te
 import { HALF_LINK_TEXT, HALF_PATH } from "@/lib/content/half-birthday-page";
 import { DAY15_LINK_TEXT, DAY15_PATH } from "@/lib/content/migrations/plan-day15";
 import { DAY16_LINK_TEXT, DAY16_PATH } from "@/lib/content/migrations/plan-day16";
+import { DAY17_LINK_TEXT, DAY17_PATH } from "@/lib/content/migrations/plan-day17";
 
 /**
  * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
@@ -18,7 +19,7 @@ import { DAY16_LINK_TEXT, DAY16_PATH } from "@/lib/content/migrations/plan-day16
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post";
 
 const TOOL_LINKS = {
   countdown: {
@@ -89,6 +90,14 @@ const TOOL_LINKS = {
     href: DAY16_PATH,
     text: DAY16_LINK_TEXT,
     before: "Use Google Calendar? Here is how to set a ",
+    after: ".",
+  },
+  // Day 17: from /free, /android and /ios, to the blog post.
+  "facebook-post": {
+    Icon: BellRing,
+    href: DAY17_PATH,
+    text: DAY17_LINK_TEXT,
+    before: "Friends' birthdays on Facebook? Here is how to get a ",
     after: ".",
   },
 } as const;

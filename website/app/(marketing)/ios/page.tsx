@@ -80,7 +80,7 @@ export default async function IosRoute() {
       </section>
 
       {/* 30-day plan, Day 15: points at the iPhone calendar how-to post. */}
-      <ToolLinkStrip tools={["iphone-calendar-post"]} />
+      <ToolLinkStrip tools={["iphone-calendar-post", "facebook-post"]} />
 
       <section className="mx-auto w-full max-w-2xl px-5 py-12">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">
