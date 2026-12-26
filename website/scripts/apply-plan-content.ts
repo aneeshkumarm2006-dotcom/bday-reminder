@@ -128,6 +128,7 @@ import {
   SINGLETON,
   SeoPageContentModel,
 } from "../lib/content/models";
+import { DAY23_PATH, DAY23_SLUG, updateDay23Post } from "../lib/content/migrations/plan-day23";
 
 const AUTO = process.argv.includes("--auto");
 const APPLY = AUTO || process.argv.includes("--apply");
@@ -990,6 +991,18 @@ async function day15HumanizePost(): Promise<number> {
   return changes.length;
 }
 
+/** Day 23: the Raksha Bandhan post moves to the 2027 date. A missing or reworded post is left alone. */
+async function day23RakshaBandhan(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY23_SLUG }).lean();
+  const { next, changes } = updateDay23Post(existing);
+  report(`Post ${DAY23_PATH}`, changes);
+  if (APPLY && existing && changes.length > 0) {
+    await record("post", String(existing._id), existing, "30-day plan Day 23: Raksha Bandhan post moved to the 2027 date");
+    await Post.updateOne({ _id: existing._id }, { $set: next });
+  }
+  return changes.length;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -1158,6 +1171,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     run: async () =>
       (await pageMeta(PRINTABLE_PATH, migratePrintableMeta, "Printable tracker: shorter title and description")) +
       (await seoPage(PRINTABLE_SLUG, migratePrintableMeta, "Printable tracker: shorter title and description")),
+  },
+  {
+    id: "plan-day23-raksha-bandhan-2027",
+    label: "Day 23: /blog/raksha-bandhan moves to 2027",
+    run: day23RakshaBandhan,
   },
 ];
 
