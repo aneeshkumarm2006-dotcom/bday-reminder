@@ -95,6 +95,8 @@ export const CAL_SECTIONS: CopySection[] = [
         { text: "free birthday reminder app", href: "/free" },
         " send an alert before each birthday. If you'd rather keep a single list than a grid, try the ",
         { text: "birthday list template", href: "/birthday-list-template" },
+        ". For everything else you can try, see ",
+        { text: "how to remember birthdays", href: "/blog/how-to-never-forget-a-birthday-again" },
         ".",
       ],
     ],

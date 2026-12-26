@@ -15,6 +15,7 @@ import { DAY18_LINK_TEXT, DAY18_PATH } from "@/lib/content/migrations/plan-day18
 import { DAY19_LINK_TEXT, DAY19_PATH } from "@/lib/content/migrations/plan-day19";
 import { DAY20_LINK_TEXT, DAY20_PATH } from "@/lib/content/migrations/plan-day20";
 import { DAY21_LINK_TEXT, DAY21_PATH } from "@/lib/content/migrations/plan-day21";
+import { DAY22_LINK_TEXT, DAY22_PATH } from "@/lib/content/migrations/plan-day22";
 
 /**
  * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
@@ -23,7 +24,7 @@ import { DAY21_LINK_TEXT, DAY21_PATH } from "@/lib/content/migrations/plan-day21
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post" | "reminder-message-post" | "anniversary-app";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post" | "reminder-message-post" | "anniversary-app" | "remember-post";
 
 const TOOL_LINKS = {
   countdown: {
@@ -135,6 +136,14 @@ const TOOL_LINKS = {
     text: DAY21_LINK_TEXT,
     before: "For wedding dates there's our free ",
     after: ", with a reminder a week ahead and on the day.",
+  },
+  // Day 22: from /birthday-tracker-printable, to the merged blog post.
+  "remember-post": {
+    Icon: Timer,
+    href: DAY22_PATH,
+    text: DAY22_LINK_TEXT,
+    before: "For the ones you still miss, see ",
+    after: ": 7 methods, ranked.",
   },
 } as const;
 

@@ -29,6 +29,22 @@ const nextConfig: NextConfig = {
         destination: "/blog/birthday-countdown-ideas",
         statusCode: 301,
       },
+      // 30-day plan, Day 22: three posts merged into one.
+      {
+        source: "/blog/never-miss-an-important-birthday-again",
+        destination: "/blog/how-to-never-forget-a-birthday-again",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/a-simple-guide-to-remembering-important-birthdays",
+        destination: "/blog/how-to-never-forget-a-birthday-again",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/simple-ways-to-stay-organized-for-every-birthday",
+        destination: "/blog/how-to-never-forget-a-birthday-again",
+        statusCode: 301,
+      },
     ];
   },
 };

@@ -23,7 +23,7 @@ export default async function BirthdayTrackerPrintableRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["calendar-template"]} />} />
+      <SeoLandingPage page={page} afterHero={<ToolLinkStrip tools={["calendar-template", "remember-post"]} />} />
     </>
   );
 }

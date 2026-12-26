@@ -51,6 +51,7 @@ export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
   "How to Do a Birthday Countdown on Instagram and Snapchat",
   "Birthday Countdown Ideas: 25 Fun Ways to Count Down",
   "Birthday Reminder Messages: 40 Texts and Emails to Send",
+  "How to Never Forget a Birthday Again: 7 Methods That Work",
 ]);
 
 /** The metadata `title` shape: a bare string lets Next append the sitewide template. */

@@ -103,6 +103,14 @@ import {
   migrateDay21Meta,
   migrateDay21PageContent,
 } from "../lib/content/migrations/plan-day21";
+import {
+  DAY22_OLD_SLUGS,
+  DAY22_PATH,
+  DAY22_SLUG,
+  addRememberPostToFooter,
+  buildDay22Post,
+  relinkToRememberPost,
+} from "../lib/content/migrations/plan-day22";
 import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
 import { PRINTABLE_PATH, PRINTABLE_SLUG, migratePrintableMeta } from "../lib/content/migrations/printable-tracker-meta";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
@@ -721,6 +729,96 @@ async function day17FacebookPost(): Promise<number> {
 }
 
 /**
+ * Day 22: the merged post, then the three posts it replaces. next.config.ts
+ * already 301s their URLs; this sets them to draft and repoints what Mongo
+ * still has aimed at them, as Day 19 did.
+ */
+async function day22RememberPost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY22_SLUG }).lean();
+  const { next, changes } = buildDay22Post(existing, new Date());
+  report(`Post ${DAY22_PATH}`, changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    const summary = "30-day plan Day 22: four posts merged into the how to remember birthdays post";
+    if (existing) {
+      await record("post", String(existing._id), existing, summary);
+      await Post.updateOne({ _id: existing._id }, { $set: next });
+    } else {
+      const created = await Post.create(next);
+      await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+    }
+  }
+
+  for (const slug of DAY22_OLD_SLUGS) {
+    const from = `/blog/${slug}`;
+    const post = await Post.findOne({ slug }).lean();
+    if (!post) {
+      console.log(`  · ${from}: no post there; nothing to unpublish`);
+    } else if (post.status === "published") {
+      report("Merged post", [`Unpublish ${from} (it 301s to ${DAY22_PATH})`]);
+      total += 1;
+      if (APPLY) {
+        await record("post", String(post._id), post, `30-day plan Day 22: unpublished, URL 301s to ${DAY22_PATH}`);
+        await Post.updateOne({ _id: post._id }, { $set: { status: "draft" } });
+      }
+    } else {
+      console.log(`  · ${from}: already a draft`);
+    }
+
+    const redirectChanges: string[] = [];
+    const rule = await RedirectModel.findOne({ from }).lean();
+    if (!rule || rule.to !== DAY22_PATH || rule.type !== 301 || !rule.enabled) {
+      redirectChanges.push(`301 ${from} -> ${DAY22_PATH}`);
+    }
+    const chained = await RedirectModel.find({ to: from }).lean();
+    for (const r of chained) redirectChanges.push(`Redirect ${r.from} now goes straight to ${DAY22_PATH}`);
+    report("Redirects", redirectChanges);
+    total += redirectChanges.length;
+    if (APPLY && redirectChanges.length > 0) {
+      await RedirectModel.updateOne(
+        { from },
+        { $set: { to: DAY22_PATH, type: 301, enabled: true, note: "30-day plan Day 22: merged into the how to remember birthdays post" } },
+        { upsert: true },
+      );
+      if (chained.length) await RedirectModel.updateMany({ to: from }, { $set: { to: DAY22_PATH } });
+    }
+  }
+
+  // Links to the old posts inside other posts.
+  const oldSlug = DAY22_OLD_SLUGS.join("|");
+  const linking = await Post.find({
+    slug: { $nin: [...DAY22_OLD_SLUGS, DAY22_SLUG] },
+    $or: [{ body: { $regex: oldSlug } }, { "keywords.url": { $regex: oldSlug } }],
+  }).lean();
+  for (const other of linking) {
+    const body = relinkToRememberPost(other.body ?? "");
+    const keywords = (other.keywords ?? []).map((k) => ({ ...k, url: relinkToRememberPost(k.url) }));
+    if (body === (other.body ?? "") && keywords.every((k, i) => k.url === other.keywords?.[i].url)) continue;
+    report(`Post /blog/${other.slug}`, [`Link to a merged post now points to ${DAY22_PATH}`]);
+    total += 1;
+    if (APPLY) {
+      await record("post", String(other._id), other, "30-day plan Day 22: link repointed to the merged post");
+      await Post.updateOne({ _id: other._id }, { $set: { body, keywords } });
+    }
+  }
+
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return total;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next: navNext, changes: navChanges } = addRememberPostToFooter(before as never);
+  report("Navigation", navChanges);
+  total += navChanges.length;
+  if (APPLY && navChanges.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 22: footer link to the how to remember birthdays post");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: navNext.footer } });
+  }
+  return total;
+}
+
+/**
  * Day 19: the countdown ideas post, then the two old countdown posts it
  * replaces. next.config.ts already 301s their URLs; this sets them to draft and
  * repoints what Mongo still has aimed at them, as Day 7 did.
@@ -1048,6 +1146,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     run: async () =>
       (await pageMeta(DAY21_PATH, migrateDay21Meta, "30-day plan Day 21: title and description")) +
       (await seoPage(DAY21_SLUG, migrateDay21PageContent, "30-day plan Day 21: page copy, FAQ, three H2s")),
+  },
+  {
+    id: "plan-day22-remember-post",
+    label: "Day 22: four posts merged into /blog/how-to-never-forget-a-birthday-again",
+    run: day22RememberPost,
   },
   {
     id: "printable-tracker-meta-2026-12",
