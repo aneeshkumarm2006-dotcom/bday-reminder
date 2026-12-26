@@ -62,7 +62,9 @@ export const EMAIL_SECTIONS: CopySection[] = [
         "You add a birthday once, in the app or on the website, and it comes back every year on its own. A few days ahead, an email shows up in your inbox. The subject line is just the name and the occasion, like \"Michael's birthday\", so you know whose it is before you open it.",
       ],
       [
-        "The reminder goes to you, not to the person. What you do with it is your call: text them, order flowers, or go find a stamp.",
+        "The reminder goes to you, not to the person. What you do with it is your call: text them, order flowers, or go find a stamp. Need to pass it on? Copy a ",
+        { text: "birthday reminder message", href: "/blog/birthday-reminder-message-ideas" },
+        " and send it to the others.",
       ],
     ],
   },

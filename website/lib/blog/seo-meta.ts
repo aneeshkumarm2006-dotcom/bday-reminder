@@ -50,6 +50,7 @@ export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
   "Facebook Birthday Reminders: How to Turn Them On (2026)",
   "How to Do a Birthday Countdown on Instagram and Snapchat",
   "Birthday Countdown Ideas: 25 Fun Ways to Count Down",
+  "Birthday Reminder Messages: 40 Texts and Emails to Send",
 ]);
 
 /** The metadata `title` shape: a bare string lets Next append the sitewide template. */

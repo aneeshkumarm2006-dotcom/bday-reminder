@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { CountdownToolLink } from "@/components/marketing/countdown-tool-link";
 import { SeoLandingPage } from "@/components/marketing/seo-landing";
+import { ToolLinkStrip } from "@/components/marketing/tool-link-strip";
 import { getSeoPageContent } from "@/lib/content/get";
 import { seoLandingMetadata } from "@/lib/content/metadata";
 
@@ -20,7 +21,12 @@ export default async function BirthdayTrackerRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={<CountdownToolLink />} />
+      <SeoLandingPage page={page} afterHero={
+          <>
+            <CountdownToolLink />
+            <ToolLinkStrip tools={["reminder-message-post"]} />
+          </>
+        } />
       <PrintableFootnote />
     </>
   );

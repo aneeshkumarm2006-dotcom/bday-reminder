@@ -72,6 +72,12 @@ import {
   buildDay16Post,
 } from "../lib/content/migrations/plan-day16";
 import {
+  DAY20_PATH,
+  DAY20_SLUG,
+  addReminderMessagePostToFooter,
+  buildDay20Post,
+} from "../lib/content/migrations/plan-day20";
+import {
   DAY17_PATH,
   DAY17_SLUG,
   addFacebookPostToFooter,
@@ -827,6 +833,39 @@ async function day18CountdownPost(): Promise<number> {
   return total;
 }
 
+/** Day 20: the birthday reminder message post, same handling as Day 18. */
+async function day20ReminderMessagePost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY20_SLUG }).lean();
+  const { next, changes } = buildDay20Post(existing, new Date());
+  report(`Post ${DAY20_PATH}`, changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    const summary = "30-day plan Day 20: birthday reminder message post";
+    if (existing) {
+      await record("post", String(existing._id), existing, summary);
+      await Post.updateOne({ _id: existing._id }, { $set: next });
+    } else {
+      const created = await Post.create(next);
+      await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+    }
+  }
+
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return total;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next: navNext, changes: navChanges } = addReminderMessagePostToFooter(before as never);
+  report("Navigation", navChanges);
+  total += navChanges.length;
+  if (APPLY && navChanges.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 20: footer link to the reminder message post");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: navNext.footer } });
+  }
+  return total;
+}
+
 /**
  * Day 15 follow-up: swap the post's body for the humanized copy, only when the
  * saved body is still the one Day 15 wrote (a revision is saved first).
@@ -987,6 +1026,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day19-countdown-ideas",
     label: "Day 19: /blog/birthday-countdown-ideas post, 301 from two old countdown posts, footer link",
     run: day19CountdownIdeasPost,
+  },
+  {
+    id: "plan-day20-reminder-messages",
+    label: "Day 20: birthday reminder message post",
+    run: day20ReminderMessagePost,
   },
   {
     id: "printable-tracker-meta-2026-12",

@@ -58,6 +58,7 @@ import { DAY16_LABEL, DAY16_PATH } from "./migrations/plan-day16";
 import { DAY17_LABEL, DAY17_PATH } from "./migrations/plan-day17";
 import { DAY18_LABEL, DAY18_PATH } from "./migrations/plan-day18";
 import { DAY19_LABEL, DAY19_PATH } from "./migrations/plan-day19";
+import { DAY20_LABEL, DAY20_PATH } from "./migrations/plan-day20";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -688,6 +689,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-facebook-post", label: DAY17_LABEL, href: DAY17_PATH },
                   { id: "f-countdown-social-post", label: DAY18_LABEL, href: DAY18_PATH },
                   { id: "f-countdown-ideas-post", label: DAY19_LABEL, href: DAY19_PATH },
+                  { id: "f-reminder-message-post", label: DAY20_LABEL, href: DAY20_PATH },
                 ]
               : [link],
           )

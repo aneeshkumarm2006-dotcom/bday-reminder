@@ -1,4 +1,4 @@
-import { BellRing, Camera, CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, Smartphone, Timer } from "lucide-react";
+import { BellRing, Camera, CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, MessageSquare, Smartphone, Timer } from "lucide-react";
 import Link from "next/link";
 
 import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-countdown-page";
@@ -13,6 +13,7 @@ import { DAY16_LINK_TEXT, DAY16_PATH } from "@/lib/content/migrations/plan-day16
 import { DAY17_LINK_TEXT, DAY17_PATH } from "@/lib/content/migrations/plan-day17";
 import { DAY18_LINK_TEXT, DAY18_PATH } from "@/lib/content/migrations/plan-day18";
 import { DAY19_LINK_TEXT, DAY19_PATH } from "@/lib/content/migrations/plan-day19";
+import { DAY20_LINK_TEXT, DAY20_PATH } from "@/lib/content/migrations/plan-day20";
 
 /**
  * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
@@ -21,7 +22,7 @@ import { DAY19_LINK_TEXT, DAY19_PATH } from "@/lib/content/migrations/plan-day19
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post" | "reminder-message-post";
 
 const TOOL_LINKS = {
   countdown: {
@@ -117,6 +118,14 @@ const TOOL_LINKS = {
     text: DAY19_LINK_TEXT,
     before: "Make the wait more fun with these ",
     after: ", from paper chains to a midnight call.",
+  },
+  // Day 20: from /birthday-alarm and /birthday-tracker, to the blog post.
+  "reminder-message-post": {
+    Icon: MessageSquare,
+    href: DAY20_PATH,
+    text: DAY20_LINK_TEXT,
+    before: "To tell the others, copy a ",
+    after: ", ready to text or email.",
   },
 } as const;
 
