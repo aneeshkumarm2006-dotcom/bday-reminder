@@ -49,6 +49,7 @@ export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
   "How to Set Birthday Reminders in Google Calendar (2026)",
   "Facebook Birthday Reminders: How to Turn Them On (2026)",
   "How to Do a Birthday Countdown on Instagram and Snapchat",
+  "Birthday Countdown Ideas: 25 Fun Ways to Count Down",
 ]);
 
 /** The metadata `title` shape: a bare string lets Next append the sitewide template. */

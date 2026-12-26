@@ -78,7 +78,7 @@ export default async function BirthdayCountdownRoute() {
       <HalfBirthdayToolLink />
 
       {/* 30-day plan, Day 18: points at the Instagram and Snapchat countdown post. */}
-      <ToolLinkStrip tools={["countdown-social-post"]} />
+      <ToolLinkStrip tools={["countdown-social-post", "countdown-ideas-post"]} />
 
       <section className="mx-auto w-full max-w-2xl px-5 py-12">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">

@@ -83,6 +83,14 @@ import {
   addCountdownPostToFooter,
   buildDay18Post,
 } from "../lib/content/migrations/plan-day18";
+import {
+  DAY19_OLD_SLUGS,
+  DAY19_PATH,
+  DAY19_SLUG,
+  addCountdownIdeasToFooter,
+  buildDay19Post,
+  relinkToCountdownIdeas,
+} from "../lib/content/migrations/plan-day19";
 import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
 import { PRINTABLE_PATH, PRINTABLE_SLUG, migratePrintableMeta } from "../lib/content/migrations/printable-tracker-meta";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
@@ -696,6 +704,96 @@ async function day17FacebookPost(): Promise<number> {
   return total;
 }
 
+/**
+ * Day 19: the countdown ideas post, then the two old countdown posts it
+ * replaces. next.config.ts already 301s their URLs; this sets them to draft and
+ * repoints what Mongo still has aimed at them, as Day 7 did.
+ */
+async function day19CountdownIdeasPost(): Promise<number> {
+  const existing = await Post.findOne({ slug: DAY19_SLUG }).lean();
+  const { next, changes } = buildDay19Post(existing, new Date());
+  report(`Post ${DAY19_PATH}`, changes);
+  let total = changes.length;
+  if (APPLY && changes.length > 0) {
+    const summary = "30-day plan Day 19: birthday countdown ideas post";
+    if (existing) {
+      await record("post", String(existing._id), existing, summary);
+      await Post.updateOne({ _id: existing._id }, { $set: next });
+    } else {
+      const created = await Post.create(next);
+      await record("post", String(created._id), created.toObject(), `${summary} (created)`);
+    }
+  }
+
+  for (const slug of DAY19_OLD_SLUGS) {
+    const from = `/blog/${slug}`;
+    const post = await Post.findOne({ slug }).lean();
+    if (!post) {
+      console.log(`  · ${from}: no post there; nothing to unpublish`);
+    } else if (post.status === "published") {
+      report("Old countdown post", [`Unpublish ${from} (it 301s to ${DAY19_PATH})`]);
+      total += 1;
+      if (APPLY) {
+        await record("post", String(post._id), post, `30-day plan Day 19: unpublished, URL 301s to ${DAY19_PATH}`);
+        await Post.updateOne({ _id: post._id }, { $set: { status: "draft" } });
+      }
+    } else {
+      console.log(`  · ${from}: already a draft`);
+    }
+
+    const redirectChanges: string[] = [];
+    const rule = await RedirectModel.findOne({ from }).lean();
+    if (!rule || rule.to !== DAY19_PATH || rule.type !== 301 || !rule.enabled) {
+      redirectChanges.push(`301 ${from} -> ${DAY19_PATH}`);
+    }
+    const chained = await RedirectModel.find({ to: from }).lean();
+    for (const r of chained) redirectChanges.push(`Redirect ${r.from} now goes straight to ${DAY19_PATH}`);
+    report("Redirects", redirectChanges);
+    total += redirectChanges.length;
+    if (APPLY && redirectChanges.length > 0) {
+      await RedirectModel.updateOne(
+        { from },
+        { $set: { to: DAY19_PATH, type: 301, enabled: true, note: "30-day plan Day 19: replaced by the countdown ideas post" } },
+        { upsert: true },
+      );
+      if (chained.length) await RedirectModel.updateMany({ to: from }, { $set: { to: DAY19_PATH } });
+    }
+  }
+
+  // Links to the old posts inside other posts.
+  const oldSlug = DAY19_OLD_SLUGS.join("|");
+  const linking = await Post.find({
+    slug: { $nin: [...DAY19_OLD_SLUGS, DAY19_SLUG] },
+    $or: [{ body: { $regex: oldSlug } }, { "keywords.url": { $regex: oldSlug } }],
+  }).lean();
+  for (const other of linking) {
+    const body = relinkToCountdownIdeas(other.body ?? "");
+    const keywords = (other.keywords ?? []).map((k) => ({ ...k, url: relinkToCountdownIdeas(k.url) }));
+    if (body === (other.body ?? "") && keywords.every((k, i) => k.url === other.keywords?.[i].url)) continue;
+    report(`Post /blog/${other.slug}`, [`Link to an old countdown post now points to ${DAY19_PATH}`]);
+    total += 1;
+    if (APPLY) {
+      await record("post", String(other._id), other, "30-day plan Day 19: link repointed to the countdown ideas post");
+      await Post.updateOne({ _id: other._id }, { $set: { body, keywords } });
+    }
+  }
+
+  const nav = await NavigationConfigModel.findOne({ key: SINGLETON }).lean();
+  if (!nav) {
+    console.log("  · Navigation: none saved; the code footer already has the link");
+    return total;
+  }
+  const before = contentFields(nav as unknown as Plain);
+  const { next: navNext, changes: navChanges } = addCountdownIdeasToFooter(before as never);
+  report("Navigation", navChanges);
+  total += navChanges.length;
+  if (APPLY && navChanges.length > 0) {
+    await record("navigation", SINGLETON, before, "30-day plan Day 19: footer link to the countdown ideas post");
+    await NavigationConfigModel.updateOne({ key: SINGLETON }, { $set: { footer: navNext.footer } });
+  }
+  return total;
+}
+
 /** Day 18: the Instagram and Snapchat countdown post, same handling as Day 17. */
 async function day18CountdownPost(): Promise<number> {
   const existing = await Post.findOne({ slug: DAY18_SLUG }).lean();
@@ -884,6 +982,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day18-countdown-post",
     label: "Day 18: /blog/birthday-countdown-instagram-snapchat post and footer link",
     run: day18CountdownPost,
+  },
+  {
+    id: "plan-day19-countdown-ideas",
+    label: "Day 19: /blog/birthday-countdown-ideas post, 301 from two old countdown posts, footer link",
+    run: day19CountdownIdeasPost,
   },
   {
     id: "printable-tracker-meta-2026-12",

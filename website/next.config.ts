@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
         destination: "/birthday-countdown",
         statusCode: 301,
       },
+      // 30-day plan, Day 19: two old countdown posts give way to the ideas post.
+      {
+        source: "/blog/make-every-birthday-more-exciting-with-a-countdown",
+        destination: "/blog/birthday-countdown-ideas",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/birthday-countdowns-are-a-thing-im-obsessed",
+        destination: "/blog/birthday-countdown-ideas",
+        statusCode: 301,
+      },
     ];
   },
 };
