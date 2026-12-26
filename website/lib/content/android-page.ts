@@ -72,7 +72,9 @@ export const ANDROID_SECTIONS: CopySection[] = [
     heading: "Import birthdays from your contacts",
     paragraphs: [
       [
-        "Most Android phones already hold a few birthdays in Contacts. Allow access once and the app picks up every contact that has a birthday saved and skips the rest. You see a preview, with duplicates flagged, before anything is added. Google and a CSV file work too.",
+        "Most Android phones already hold a few birthdays in Contacts. Allow access once and the app picks up every contact that has a birthday saved and skips the rest. You see a preview, with duplicates flagged, before anything is added. Google and a CSV file work too. Once the birthdays are in, you have a ",
+        { text: "birthday tracker app", href: "/birthday-tracker" },
+        " with everyone in one sorted list.",
       ],
     ],
   },
@@ -80,7 +82,9 @@ export const ANDROID_SECTIONS: CopySection[] = [
     heading: "Reminders that arrive before the day",
     paragraphs: [
       [
-        "A reminder on the morning of a birthday is often too late to post a card. Pick lead times like 3 days or a week, plus the day itself, and choose the hour they arrive. Your mum can get two weeks of notice while a coworker gets one ping on the day.",
+        "A reminder on the morning of a birthday is often too late to post a card. Pick lead times like 3 days or a week, plus the day itself, and choose the hour they arrive. Your mum can get two weeks of notice while a coworker gets one ping on the day. The same app works as a ",
+        { text: "birthday alarm app", href: "/birthday-alarm" },
+        ": set it once per birthday and it goes off again every year.",
       ],
     ],
   },

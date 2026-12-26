@@ -102,6 +102,13 @@ export const LIST_SECTIONS: CopySection[] = [
         { text: "how to remember birthdays", href: "/blog/how-to-never-forget-a-birthday-again" },
         ", with 7 methods ranked.",
       ],
+      [
+        "If the birthdays are in your contacts, a ",
+        { text: "birthday tracker app", href: "/birthday-tracker" },
+        " imports them. To compare a few, see the ",
+        { text: "best birthday reminder apps", href: "/blog/best-birthday-reminder-apps" },
+        ".",
+      ],
     ],
   },
 ];

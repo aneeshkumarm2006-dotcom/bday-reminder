@@ -99,6 +99,13 @@ export const CAL_SECTIONS: CopySection[] = [
         { text: "how to remember birthdays", href: "/blog/how-to-never-forget-a-birthday-again" },
         ".",
       ],
+      [
+        "Our ",
+        { text: "birthday tracker app", href: "/birthday-tracker" },
+        " pulls birthdays from your phone's contacts into one list. If you want relatives to add dates too, use a ",
+        { text: "family birthday calendar", href: "/family-birthday-calendar" },
+        ".",
+      ],
     ],
   },
 ];

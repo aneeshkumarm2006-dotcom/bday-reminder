@@ -83,7 +83,9 @@ export const EMAIL_SECTIONS: CopySection[] = [
     heading: "Birthday alerts that land when you read your email",
     paragraphs: [
       [
-        "Reminders arrive at 9:00 AM unless you change it. The hour follows your own timezone, so after a flight the 9:00 AM email is still at 9:00 AM where you are. Some people want it at 7:30 before work, others at lunch. Set whatever matches when you actually check your inbox.",
+        "Reminders arrive at 9:00 AM unless you change it. The hour follows your own timezone, so after a flight the 9:00 AM email is still at 9:00 AM where you are. Some people want it at 7:30 before work, others at lunch. Set whatever matches when you actually check your inbox. As with a ",
+        { text: "birthday alarm app", href: "/birthday-alarm" },
+        ", you add the date once and it comes back every year.",
       ],
     ],
   },
