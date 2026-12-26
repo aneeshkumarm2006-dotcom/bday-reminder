@@ -56,6 +56,7 @@ import { IOS_DESCRIPTION, IOS_KEYWORDS, IOS_LABEL, IOS_PATH, IOS_TITLE } from ".
 import { DAY15_LABEL, DAY15_PATH } from "./migrations/plan-day15";
 import { DAY16_LABEL, DAY16_PATH } from "./migrations/plan-day16";
 import { DAY17_LABEL, DAY17_PATH } from "./migrations/plan-day17";
+import { DAY18_LABEL, DAY18_PATH } from "./migrations/plan-day18";
 import { SEO_LANDING_PAGES } from "./seo-pages";
 import type {
   BuiltInPages,
@@ -684,6 +685,7 @@ export const DEFAULT_NAV: NavigationConfig = {
                   { id: "f-iphone-calendar-post", label: DAY15_LABEL, href: DAY15_PATH },
                   { id: "f-google-calendar-post", label: DAY16_LABEL, href: DAY16_PATH },
                   { id: "f-facebook-post", label: DAY17_LABEL, href: DAY17_PATH },
+                  { id: "f-countdown-social-post", label: DAY18_LABEL, href: DAY18_PATH },
                 ]
               : [link],
           )
