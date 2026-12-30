@@ -1,48 +1,123 @@
 import type { SeoLandingPageSource } from "./types";
 
+/** Day 21: the table under the hero. */
+export const ANNIVERSARY_GLANCE_GROUP = {
+  id: "group-anniversary-glance",
+  kind: "blocks" as const,
+  visible: true,
+  heading: "The app at a glance",
+  sub: "",
+  background: "none" as const,
+  blocks: [
+    {
+      id: "block-anniversary-glance",
+      type: "comparisonTable" as const,
+      heading: "",
+      columns: ["Feature", "In this app"],
+      rows: [
+        { id: "glance-price", cells: ["Price", "Free, with no ads and no paid tier"] },
+        { id: "glance-platforms", cells: ["Works on", "iPhone (iOS 16.4 or later), Android and the web"] },
+        { id: "glance-dates", cells: ["Dates you can save", "Wedding, dating and work anniversaries, or any yearly date you name yourself"] },
+        { id: "glance-when", cells: ["When it reminds you", "A week before and on the day, at 9:00 AM, unless you change it"] },
+        { id: "glance-channels", cells: ["How it reaches you", "Push notification, email or the in-app feed"] },
+        { id: "glance-milestones", cells: ["Milestone years", "Every fifth year, the reminder gives the number (10th, 25th, 50th), if you save the year"] },
+      ],
+    },
+  ],
+};
+
+export const ANNIVERSARY_IPHONE_HEADING = "Anniversary reminders on iPhone";
+
+export const ANNIVERSARY_IPHONE_GROUP = {
+  id: "group-anniversary-iphone",
+  kind: "blocks" as const,
+  visible: true,
+  heading: ANNIVERSARY_IPHONE_HEADING,
+  sub: "",
+  background: "none" as const,
+  blocks: [
+    {
+      id: "block-anniversary-iphone",
+      type: "richText" as const,
+      html: [
+        "<p>Anniversary reminders on iPhone can come from our app or from two apps you already have. The right one depends on how many dates you have to keep.</p>",
+        "<h3>Circle the date, for more than a couple of dates</h3>",
+        "<p>You choose once how far ahead you want to hear, and every anniversary you save follows it. You can share a list with family, including anyone on Android. Allow notifications when your iPhone asks, or nothing will pop up. Importing your iPhone contacts brings in birthdays only, so add the anniversaries by hand. The widget and the import steps are on our <a href=\"/ios\">birthday app for iPhone</a> page.</p>",
+        "<h3>Apple Reminders, for a single date</h3>",
+        "<p>If your own wedding anniversary is the only one you need, the Reminders app is enough.</p>",
+        "<ol><li>Add a reminder and tap the Edit Details button.</li><li>Turn on Date and pick your next anniversary.</li><li>Tap Repeat and choose once a year.</li><li>Tap Early Reminder and choose how far ahead you want to hear.</li></ol>",
+        "<p>With a date and no time, the notification comes at 9:00 AM by default.</p>",
+        "<h3>Apple Calendar, if you check it every day</h3>",
+        "<p>Add the anniversary as an event, tap it, then tap Edit. Tap Alert and choose when to be reminded. The event also has to repeat every year, or you'll only hear about it once. If you can't find the repeat setting, use Apple Reminders instead. The Birthdays calendar shows birthdays from Contacts, so add anniversaries yourself. For the birthdays, see <a href=\"/blog/how-to-add-birthdays-to-iphone-calendar\">how to add birthdays on iPhone calendar</a>.</p>",
+        "<p>Steps checked against Apple Support: <a href=\"https://support.apple.com/guide/iphone/add-details-iphec7a1de82/ios\">repeats and early reminders</a>, <a href=\"https://support.apple.com/en-us/102484\">using Reminders</a>, <a href=\"https://support.apple.com/guide/iphone/create-and-edit-events-in-calendar-iph3d110f84/ios\">calendar alerts</a> and <a href=\"https://support.apple.com/guide/iphone/use-multiple-calendars-iph3d1110d4/ios\">the Birthdays calendar</a>.</p>",
+      ].join(""),
+    },
+  ],
+};
+
+export const ANNIVERSARY_EXAMPLES_GROUP = {
+  id: "group-anniversary-examples",
+  kind: "blocks" as const,
+  visible: true,
+  heading: "When your reminders arrive",
+  sub: "",
+  background: "none" as const,
+  blocks: [
+    {
+      id: "block-anniversary-examples",
+      type: "richText" as const,
+      html: [
+        "<p>These examples use the settings a new account starts with.</p>",
+        "<h3>Your parents' 25th</h3>",
+        "<p>They married on June 20, 2002, and you saved that date, year included, on your mom's profile. You get a reminder at 9:00 AM on June 13, 2027 and another on June 20. Both say it's her 25th anniversary, and the first leaves you a week to book a table.</p>",
+        "<h3>Sam's five years at work</h3>",
+        "<p>Sam started on April 5, 2022. Save it as an anniversary, and on March 29 and April 5, 2027 you hear that it's Sam's 5th. Want the reminder to say \"work anniversary\"? Choose Custom and type that as the name.</p>",
+        "<h3>A wedding on February 29</h3>",
+        "<p>In years with no leap day, the app uses February 28. A couple who married on February 29, 2020 would come up on February 21 and February 28 in 2027.</p>",
+        "<h3>Couples, travel and late additions</h3>",
+        "<p>Save a couple's anniversary on one partner only, or you'll get every reminder twice. Reminders arrive in your local time, and after a flight they switch to the new time zone once you open the app. If you add a date three days before it happens, you've missed the week-ahead reminder, but the one on the day still comes.</p>",
+        "<p>If you like watching the days tick down, the same app works as a <a href=\"/birthday-countdown-app\">birthday countdown app</a>. On a Pixel or Galaxy, start with the <a href=\"/android\">birthday reminder app for Android</a>. For what's included, see our <a href=\"/free\">free birthday reminder app</a> page.</p>",
+      ].join(""),
+    },
+  ],
+};
+
 /**
- * Targets the "anniversary reminder app" cluster — the one query in the set
- * where the searcher isn't asking about birthdays at all. The wedge is that
- * anniversaries are *planning* dates rather than *messaging* dates: a birthday
- * text at 9am still lands, but a wedding anniversary you find out about on the
- * morning is already a failure, because nothing is booked. So every section
- * here argues lead time first and breadth second (weddings, work, adoption
- * days, pets), and leaves countdowns to /birthday-countdown-app.
+ * Targets the "anniversary reminder app" cluster, the one query in the set that
+ * isn't about birthdays. An anniversary is a date to plan for, so every section
+ * argues lead time first and breadth second (weddings, work, adoption days,
+ * pets), and leaves countdowns to /birthday-countdown-app.
  *
- * Two claims in the SEO brief didn't match the product when this was written:
- *   - "milestone years called out automatically (10th, 25th, 50th)". Nothing
- *     computed a milestone; `GET /upcoming` nulled the year count for anything
- *     that wasn't a birthday, so a silver wedding read like any other row. The
- *     feature was built to match (`isMilestoneYear` in backend/src/lib/dates.ts,
- *     surfaced as `yearsMarking` + `isMilestone` on the feed and named in the
- *     reminder copy), so `card-milestone` below is now true. If that ever gets
- *     reverted, this card and faq-3 go with it.
- *   - "reminders follow you when you travel" was cut and stays cut.
- *     `User.timezone` is a stored setting shown read-only in Settings; nothing
- *     re-detects it. The honest version — each person is reminded at their own
- *     local hour — is what the rest of the cluster already says.
+ * Claims that must stay true to the product:
+ *   - milestone years are every fifth year and need a saved year
+ *     (`isMilestoneYear` in backend/src/lib/dates.ts);
+ *   - channels are push, email and the in-app feed: no greeting button;
+ *   - reminders follow the new time zone only once the app is opened.
+ *
+ * 30-day plan, Day 21: the three exported groups are the new H2s, shared with
+ * the build step that puts them into a layout saved in /seoteam.
  */
 export const anniversaryReminderAppPage: SeoLandingPageSource = {
   slug: "anniversary-reminder-app",
   label: "Anniversary reminder app",
   blurb:
     "Wedding, dating, and work anniversaries, reminded far enough ahead to plan something.",
-  title:
-    "Anniversary Reminder App | Never Miss a Wedding Anniversary | Birthday Reminders",
+  title: "Anniversary Reminder App: Free for iPhone & Android",
   description:
-    "Track wedding, work, and dating anniversaries alongside birthdays. Get reminded days ahead on push, email, SMS, or WhatsApp, then send a greeting in one tap.",
+    "A free anniversary reminder app for iPhone, Android and the web. Save wedding, dating and work anniversaries and get reminded a week ahead and on the day.",
   keywords: [
     "anniversary reminder app",
+    "anniversary reminder app for iphone",
+    "birthday and anniversary reminder app",
     "wedding anniversary reminder",
-    "anniversary reminder",
     "work anniversary reminder",
-    "anniversary tracker app",
   ],
   hero: {
     badge: "Anniversaries, alongside the birthdays",
-    heading: "An anniversary reminder app that doesn't stop at “congratulations”",
+    heading: "Anniversary reminder app",
+    tagline: "Hear about it a week early, while you can still book something",
     subheading:
-      "Anniversaries get forgotten for the same reason birthdays do: they live in your head instead of somewhere that can reach you. Put the date in here — next to the birthdays you already keep — and the reminder arrives early enough to actually do something about it.",
+      "Birthday Reminders is a free anniversary reminder app for iPhone, Android and the web. Save a wedding, dating or work anniversary once, and every year you get a reminder a week ahead and another on the day. On your phone, the app is called Circle the date.",
     primaryCta: { label: "Start for free", href: "/signup" },
     footnote: "Free on web, iOS, and Android. No ads, no paid tier.",
     visuals: ["app", "reminder"],
@@ -59,31 +134,28 @@ export const anniversaryReminderAppPage: SeoLandingPageSource = {
   },
   contrast: {
     headingParts: {
-      lead: "The problem was never",
-      muted: "forgetting the date",
-      mid: " — it was finding out",
+      lead: "A reminder on",
+      muted: "the morning itself",
+      mid: " is often",
       accent: "too late",
-      tail: "to do anything about it",
+      tail: "to book dinner",
     },
-    body: "Almost nobody forgets an anniversary in the sense of not knowing it exists. They remember it at eight in the morning, with nothing booked, nothing bought, and a day already full of other things. A week's notice and a notification on the day aren't the same product — one leaves you time to plan, the other just tells you you're behind.",
+    body: "You know your own wedding date. The trouble starts when you remember it at eight in the morning, with nothing booked and a full day of work ahead. With a week's notice you can still get a table or put a card in the mail.",
   },
   features: {
-    heading: "Every yearly date, in one list with the birthdays",
-    sub: "Add an anniversary the way you'd add a birthday, then decide how much warning you want and where it should reach you.",
+    heading: "Birthdays and anniversaries in one list",
+    sub: "Add an anniversary to someone's profile, next to their birthday, and it comes back every year.",
     rows: [
       {
         id: "row-every-anniversary",
         icon: "Heart",
-        eyebrow: "Not just weddings",
+        eyebrow: "More than weddings",
         title: "One list for every kind of anniversary",
-        body: "Wedding and dating anniversaries, the day someone started their job, the day the dog came home. Name the date and it behaves the way a birthday does — same list, same reminders, sorted by whichever one is closest.",
+        body: "Save your parents' wedding, the day you met your partner, a coworker's start date or the day the dog came home. They sit in the same list as the birthdays, with the closest date at the top.",
         points: [
-          "Wedding and dating anniversaries",
-          "Work anniversaries and job start dates",
-          "Adoption days, for people and pets",
-          "Sobriety dates, move-in dates, or any yearly date you name yourself",
-          "Milestone years called out on their own (10th, 25th, 50th)",
-          "The year is optional — a month and a day are enough",
+          "Pick Anniversary, or pick Custom and name the date yourself",
+          "Pets get their own profiles, so adoption days fit too",
+          "No cap on how many people you add",
         ],
         preview: "app",
       },
@@ -91,137 +163,135 @@ export const anniversaryReminderAppPage: SeoLandingPageSource = {
         id: "row-lead-time",
         icon: "Bell",
         eyebrow: "Enough warning to act on",
-        title: "Reminders that arrive while there's still time",
-        body: "A wedding anniversary reminder that fires on the morning of the anniversary is barely a reminder — there's nothing left to book and nothing left to order. Set yours a week ahead, the night before, or both, and pick how it reaches you.",
+        title: "Reminders while there's still time",
+        body: "A new account reminds you a week before and on the day. In Settings you can change that to 1 day, 3 days, 2 weeks or your own number of days, up to 365, and keep several on at once.",
         points: [
-          "Push, email, SMS or WhatsApp, or the in-app feed",
-          "More than one lead time on the same date, up to a year ahead",
-          "Choose the hour it arrives, in your own timezone",
+          "One setting for the days ahead covers every anniversary you save",
+          "The time of day can be different for one anniversary, and on a shared list that time applies to everyone",
+          "Push and the in-app feed are on from the start, and you can turn on email",
         ],
         preview: "reminder",
       },
       {
         id: "row-widget",
         icon: "Smartphone",
-        eyebrow: "One glance away",
-        title: "What's coming, on your home screen",
-        body: "The next three dates sit on your home screen whether they're birthdays or anniversaries, so the wedding date isn't something you have to go looking for.",
+        eyebrow: "On your home screen",
+        title: "A widget with your next three dates",
+        body: "Birthdays and anniversaries share the widget, so you see the wedding date coming without opening the app.",
         points: [
-          "Name, date, and how many days are left",
-          "Redraws itself as the days pass",
-          "Tap a name to open their profile",
+          "Name, date and days left, with anniversaries labeled",
+          "Medium or large on iPhone, resizable on Android",
+          "Tap a name to open that person's profile",
         ],
         preview: "widget",
       },
     ],
     cards: [
       {
-        id: "card-greeting",
-        icon: "MessageCircle",
-        title: "From reminder to greeting, in one tap",
-        body: "On the day, the reminder opens your own messaging app with something already written. Read it, change it, send it — or don't.",
+        id: "card-milestone",
+        icon: "Award",
+        title: "Milestone years get called out",
+        body: "Before a 25th, the reminder reads \"Emma's 25th anniversary is in 7 days.\" Before a 24th, it's just \"Emma's anniversary is in 7 days.\"",
         points: [
-          "Starts you off with an editable line for the occasion",
-          "Opens your own WhatsApp or SMS, addressed to the right person",
-          "Mark it done or snooze it straight from the reminder",
+          "Works for every fifth year: 5th, 10th, 15th and so on",
+          "Needs the year, because the app counts from it",
         ],
       },
       {
         id: "card-shared",
         icon: "Users",
-        title: "Shared anniversaries, shared reminders",
-        body: "Some anniversaries belong to more than one person. Invite a partner, a sibling, or the rest of the family to a shared list, and everyone gets their own reminder on their own channel — nobody has to be the one who remembers for everyone else.",
+        title: "Share the date with family",
+        body: "Invite your partner, a sibling or your parents to a shared list. Everyone can add and edit dates, and each person chooses how far ahead they're told.",
         points: [],
       },
       {
         id: "card-calendar-sync",
         icon: "CalendarDays",
-        title: "Syncs with the calendar you already use",
-        body: "Subscribe once in Apple Calendar, Google Calendar, or Outlook and every anniversary you add turns up there too, staying current as you edit it. Nothing to re-import each year.",
+        title: "See it in your own calendar",
+        body: "Subscribe once from Apple Calendar, Google Calendar or Outlook, and the anniversaries you save show up there too. The calendar updates as you add or change people.",
         points: [],
       },
       {
-        id: "card-milestone",
-        icon: "Award",
-        title: "Milestone years get called out",
-        body: "A 25th takes more planning than a 24th. When the year count lands on a five or a zero, the date carries its number — a “25th” beside the name in your list, and “Emma's 25th anniversary” in the reminder itself — so the big one doesn't read like all the others.",
-        points: [
-          "Works on any date you gave a year to, weddings and birthdays alike",
-          "Shows on the feed, the month calendar, and the reminder you're sent",
-          "Nothing to switch on — it's counted from the date you already entered",
-        ],
+        id: "card-snooze",
+        icon: "Clock",
+        title: "Snooze it until you can deal with it",
+        body: "If a reminder lands in the middle of a meeting, snooze it for 1 hour, 4 hours or until tomorrow. Once the flowers are ordered, mark it as done.",
+        points: [],
       },
     ],
   },
   howItWorks: {
-    heading: "Set it up in a few minutes",
+    heading: "Add an anniversary in three steps",
     steps: [
       {
         id: "step-add",
         offset: -7,
-        title: "Add the date",
-        body: "A name, a date, and whether it's an anniversary or something you'd rather name yourself. The year is optional.",
+        title: "Add the person and the date",
+        body: "Enter their name and birthday, then tap Add event under Other dates. Anniversary is already selected, so fill in the month and day, plus the year if you know it. Tap Add event again to confirm, then save the person. Every date belongs to a person, so you'll need their birthday too, at least the month and day. For your own anniversary, add your partner.",
       },
       {
         id: "step-remind",
         offset: -1,
-        title: "Choose your reminders",
-        body: "How far ahead you want telling, at what hour, and on which channel.",
+        title: "Check when you'll be reminded",
+        body: "Keep the week-ahead and day-of reminders, or open Settings and choose how many days ahead you want to hear.",
       },
       {
-        id: "step-greet",
+        id: "step-day-of",
         offset: 0,
-        title: "Send something on the day",
-        body: "The reminder hands you a message that's ready to edit and send.",
+        title: "Get the reminder on the day",
+        body: "It says whose day it is and, in a milestone year, which one: \"It's Emma's 25th anniversary today.\"",
       },
     ],
   },
   faq: {
-    heading: "Frequently asked questions",
-    sub: "How anniversaries work here, and what else you can keep alongside them.",
+    heading: "Anniversary reminder app FAQ",
+    sub: "Short answers before you install.",
     items: [
       {
-        id: "faq-1",
-        q: "Can I use Birthday Reminders as an anniversary reminder app?",
-        a: "Yes. Anniversaries work the same way birthdays do — the same reminders, the same lead times, the same one-tap greeting. The only real difference is that a birthday shows the age someone is turning and an anniversary doesn't.",
+        id: "faq-7",
+        q: "Is there a free anniversary reminder app?",
+        a: "Yes. Circle the date is free on iPhone and Android, with no ads and no paid tier, and so is the web version, Birthday Reminders.",
+      },
+      {
+        id: "faq-iphone",
+        q: "What is a good anniversary reminder app for iPhone?",
+        a: "Look for one that repeats every year, warns you days ahead and has a home screen widget. Circle the date does all three and needs iOS 16.4 or later. For a single date, Apple's own Reminders app will do.",
+      },
+      {
+        id: "faq-iphone-steps",
+        q: "How do I set an anniversary reminder on my iPhone?",
+        a: "In Circle the date, enter the person's name and birthday, then tap Add event. Leave the type on Anniversary, enter the date, tap Add event again and save the person. In Apple's Reminders app, add a reminder with a date, then set Repeat and Early Reminder.",
       },
       {
         id: "faq-2",
-        q: "Can it track both birthdays and anniversaries in one place?",
-        a: "Yes, that's rather the point. One list holds birthdays, anniversaries, pets, and any other date you add, sorted together by whichever is coming up next.",
-      },
-      {
-        id: "faq-3",
-        q: "Does it work for wedding anniversaries specifically?",
-        a: "Yes, and the big ones are marked. Add the wedding date with its year and every anniversary that lands on a five or a zero — the 10th, the 25th, the 50th — carries its number in your list and in the reminder, so you notice a milestone coming rather than realizing after the fact.",
+        q: "Is there a birthday and anniversary reminder app that keeps both together?",
+        a: "Yes. Circle the date keeps both in one list, and both start with the same reminders: a week before and on the day. Each anniversary sits on a person's profile, next to their birthday.",
       },
       {
         id: "faq-4",
         q: "Can I track work anniversaries too?",
-        a: "Yes. Anything on a yearly repeat works the same way, whether it's a wedding, a job start date, or an adoption day.",
-      },
-      {
-        id: "faq-5",
-        q: "How far in advance can I set an anniversary reminder?",
-        a: "Up to a year ahead, and you can stack more than one lead time on the same date — a week before and the day itself, for example.",
-      },
-      {
-        id: "faq-6",
-        q: "Can my partner or family see the same anniversary list?",
-        a: "Yes. Share a list and everyone in it can see and add dates, while each person still sets up their own reminders independently.",
-      },
-      {
-        id: "faq-7",
-        q: "Is the anniversary reminder feature free?",
-        a: "Yes. It's part of the same free account as everything else — no separate tier, and no limit on how many anniversaries you keep.",
+        a: "Yes. Save the start date as an anniversary, or choose Custom and call it a work anniversary. Add the year if you want the 5th or 10th called out.",
       },
     ],
   },
   cta: {
     heading: "Put every anniversary in one place",
-    body: "Setting it up takes a few minutes, and it stays free — no trial, no card, and nothing to upgrade to later.",
+    body: "Start with the next one coming up. It's free, with no card to enter and nothing to upgrade to later.",
     ctaLabel: "Start for free",
     ctaHref: "/signup",
     footnote: "",
   },
+  layout: [
+    { id: "slot-hero", kind: "section", section: "hero", visible: true },
+    ANNIVERSARY_GLANCE_GROUP,
+    { id: "slot-contrast", kind: "section", section: "contrast", visible: true },
+    { id: "slot-photo", kind: "section", section: "photo", visible: true },
+    { id: "slot-features", kind: "section", section: "features", visible: true },
+    ANNIVERSARY_IPHONE_GROUP,
+    ANNIVERSARY_EXAMPLES_GROUP,
+    { id: "slot-howItWorks", kind: "section", section: "howItWorks", visible: true },
+    { id: "slot-faq", kind: "section", section: "faq", visible: true },
+    { id: "slot-related", kind: "section", section: "related", visible: true },
+    { id: "slot-cta", kind: "section", section: "cta", visible: true },
+  ],
 };

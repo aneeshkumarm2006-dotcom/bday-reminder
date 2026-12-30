@@ -21,12 +21,15 @@ export default async function BirthdayTrackerRoute() {
 
   return (
     <>
-      <SeoLandingPage page={page} afterHero={
+      <SeoLandingPage
+        page={page}
+        afterHero={
           <>
             <CountdownToolLink />
-            <ToolLinkStrip tools={["reminder-message-post"]} />
+            <ToolLinkStrip tools={["reminder-message-post", "anniversary-app"]} />
           </>
-        } />
+        }
+      />
       <PrintableFootnote />
     </>
   );

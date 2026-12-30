@@ -1,4 +1,4 @@
-import { BellRing, Camera, CalendarDays, CalendarHeart, CalendarPlus, ListChecks, Mail, MessageSquare, Smartphone, Timer } from "lucide-react";
+import { BellRing, Camera, CalendarDays, CalendarHeart, CalendarPlus, Heart, ListChecks, Mail, MessageSquare, Smartphone, Timer } from "lucide-react";
 import Link from "next/link";
 
 import { COUNTDOWN_LINK_TEXT, COUNTDOWN_PATH } from "@/lib/content/birthday-countdown-page";
@@ -14,6 +14,7 @@ import { DAY17_LINK_TEXT, DAY17_PATH } from "@/lib/content/migrations/plan-day17
 import { DAY18_LINK_TEXT, DAY18_PATH } from "@/lib/content/migrations/plan-day18";
 import { DAY19_LINK_TEXT, DAY19_PATH } from "@/lib/content/migrations/plan-day19";
 import { DAY20_LINK_TEXT, DAY20_PATH } from "@/lib/content/migrations/plan-day20";
+import { DAY21_LINK_TEXT, DAY21_PATH } from "@/lib/content/migrations/plan-day21";
 
 /**
  * 30-day plan, Days 7, 8, 10, 11, 12, 13, 14 and 15: the thin band that links related pages to the
@@ -22,7 +23,7 @@ import { DAY20_LINK_TEXT, DAY20_PATH } from "@/lib/content/migrations/plan-day20
  * can't drop it. Several tools on one page share a single band.
  */
 
-export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post" | "reminder-message-post";
+export type ToolLinkId = "countdown" | "half-birthday" | "list-template" | "calendar-template" | "email-reminders" | "android" | "ios" | "iphone-calendar-post" | "google-calendar-post" | "facebook-post" | "countdown-social-post" | "countdown-ideas-post" | "reminder-message-post" | "anniversary-app";
 
 const TOOL_LINKS = {
   countdown: {
@@ -126,6 +127,14 @@ const TOOL_LINKS = {
     text: DAY20_LINK_TEXT,
     before: "To tell the others, copy a ",
     after: ", ready to text or email.",
+  },
+  // Day 21: from /ios, /family-birthday-calendar and /birthday-tracker.
+  "anniversary-app": {
+    Icon: Heart,
+    href: DAY21_PATH,
+    text: DAY21_LINK_TEXT,
+    before: "For wedding dates there's our free ",
+    after: ", with a reminder a week ahead and on the day.",
   },
 } as const;
 

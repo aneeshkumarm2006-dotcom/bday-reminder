@@ -97,6 +97,12 @@ import {
   buildDay19Post,
   relinkToCountdownIdeas,
 } from "../lib/content/migrations/plan-day19";
+import {
+  DAY21_PATH,
+  DAY21_SLUG,
+  migrateDay21Meta,
+  migrateDay21PageContent,
+} from "../lib/content/migrations/plan-day21";
 import { humanizeDay15Post } from "../lib/content/migrations/plan-day15-humanize";
 import { PRINTABLE_PATH, PRINTABLE_SLUG, migratePrintableMeta } from "../lib/content/migrations/printable-tracker-meta";
 import { DAY9_PATH, DAY9_SLUG, buildDay9Post } from "../lib/content/migrations/plan-day9";
@@ -192,6 +198,10 @@ async function seoPage(slug: string, migrate: Migrate, summary: string) {
   const count = pub.changes.length + drf.changes.length;
   if (APPLY && count > 0) {
     await record("seo-page", slug, raw.published ?? {}, summary);
+    // Unpublished draft edits get overwritten too, so they need their own revision.
+    if (drf.changes.length && hasContent(raw.draft) && JSON.stringify(raw.draft) !== JSON.stringify(raw.published ?? {})) {
+      await record("seo-page", slug, raw.draft, `${summary} (draft before)`);
+    }
     const set: Plain = {};
     if (pub.changes.length) set.published = pub.next;
     if (drf.changes.length) set.draft = drf.next;
@@ -1031,6 +1041,13 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day20-reminder-messages",
     label: "Day 20: birthday reminder message post",
     run: day20ReminderMessagePost,
+  },
+  {
+    id: "plan-day21-anniversary-reminder-app",
+    label: "Day 21: /anniversary-reminder-app",
+    run: async () =>
+      (await pageMeta(DAY21_PATH, migrateDay21Meta, "30-day plan Day 21: title and description")) +
+      (await seoPage(DAY21_SLUG, migrateDay21PageContent, "30-day plan Day 21: page copy, FAQ, three H2s")),
   },
   {
     id: "printable-tracker-meta-2026-12",
