@@ -130,8 +130,9 @@ import {
 } from "../lib/content/models";
 import { DAY23_PATH, DAY23_SLUG, updateDay23Post } from "../lib/content/migrations/plan-day23";
 import { CAL_PATH } from "../lib/content/birthday-calendar-template-page";
-import { editPost, type PostEdit } from "../lib/content/migrations/jan-edits";
+import { editPost, relinkPost, type PostEdit } from "../lib/content/migrations/jan-edits";
 import { JAN2_POST_EDITS, migrateJan2CalendarMeta } from "../lib/content/migrations/jan-02";
+import { JAN2_RETIRED } from "../lib/content/migrations/jan-02-off-topic";
 
 const AUTO = process.argv.includes("--auto");
 const APPLY = AUTO || process.argv.includes("--apply");
@@ -1027,6 +1028,55 @@ async function editSavedPosts(edits: Record<string, PostEdit[]>, summary: string
   return total;
 }
 
+/**
+ * January plan: take posts offline without deleting them. Each goes back to
+ * draft (revision first). With a target, its URL 301s there, and redirects and
+ * links that went to the post go to the target. next.config.ts has the same
+ * 301s, so this rule is the fallback.
+ */
+async function retirePosts(retired: Record<string, string | null>, summary: string): Promise<number> {
+  let total = 0;
+  for (const [slug, to] of Object.entries(retired)) {
+    const from = `/blog/${slug}`;
+    const post = await Post.findOne({ slug }).lean();
+    const changes: string[] = [];
+    if (!post) console.log(`  ! ${from}: NOT FOUND, nothing to unpublish`);
+    else if (post.status === "published") changes.push("Unpublished (back to draft)");
+
+    const linking = await Post.find({
+      slug: { $ne: slug },
+      status: "published",
+      $or: [{ body: { $regex: `${from}(?![A-Za-z0-9-])` } }, { "keywords.url": { $regex: `${from}(?![A-Za-z0-9-])` } }],
+    }).lean();
+    const rule = to ? await RedirectModel.findOne({ from }).lean() : null;
+    const ruleOk = !to || (rule?.to === to && rule.type === 301 && rule.enabled);
+    const chained = to ? await RedirectModel.find({ to: from }).lean() : [];
+    if (!ruleOk) changes.push(`301 to ${to}`);
+    for (const r of chained) changes.push(`Redirect ${r.from} now goes straight to ${to}`);
+    for (const other of linking) {
+      if (to) changes.push(`Link in /blog/${other.slug} now goes to ${to}`);
+      else console.log(`  ! /blog/${other.slug} still links to ${from}, which will give a 404`);
+    }
+    report(`Post ${from}`, changes);
+    total += changes.length;
+    if (!APPLY || changes.length === 0) continue;
+
+    if (post?.status === "published") {
+      await record("post", String(post._id), post, summary);
+      await Post.updateOne({ _id: post._id }, { $set: { status: "draft" } });
+    }
+    if (!to) continue;
+    if (!ruleOk) await RedirectModel.updateOne({ from }, { $set: { to, type: 301, enabled: true, note: summary } }, { upsert: true });
+    if (chained.length) await RedirectModel.updateMany({ to: from }, { $set: { to } });
+    for (const other of linking) {
+      await record("post", String(other._id), other, summary);
+      const keywords = (other.keywords ?? []).map((k) => ({ ...k, url: relinkPost(k.url, slug, to) }));
+      await Post.updateOne({ _id: other._id }, { $set: { body: relinkPost(other.body ?? "", slug, to), keywords } });
+    }
+  }
+  return total;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -1207,6 +1257,11 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     run: async () =>
       (await editSavedPosts(JAN2_POST_EDITS, "January plan, Jan 2: 2026 to 2027")) +
       (await pageMeta(CAL_PATH, migrateJan2CalendarMeta, "January plan, Jan 2: 2026 to 2027")),
+  },
+  {
+    id: "jan-02-off-topic-posts",
+    label: "Jan 2: off-topic posts that don't help the site go back to draft",
+    run: () => retirePosts(JAN2_RETIRED, "January plan, Jan 2: off-topic post taken offline"),
   },
 ];
 

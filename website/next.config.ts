@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         destination: "/blog/how-to-never-forget-a-birthday-again",
         statusCode: 301,
       },
+      // January plan, Jan 2: two posts on golden anniversary decor become one.
+      {
+        source: "/blog/50th-anniversary-decorations",
+        destination: "/blog/50th-anniversary-color-ideas-create-a-beautiful-golden-celebration",
+        statusCode: 301,
+      },
     ];
   },
 };
