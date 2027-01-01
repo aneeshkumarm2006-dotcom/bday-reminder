@@ -129,6 +129,9 @@ import {
   SeoPageContentModel,
 } from "../lib/content/models";
 import { DAY23_PATH, DAY23_SLUG, updateDay23Post } from "../lib/content/migrations/plan-day23";
+import { CAL_PATH } from "../lib/content/birthday-calendar-template-page";
+import { editPost, type PostEdit } from "../lib/content/migrations/jan-edits";
+import { JAN2_POST_EDITS, migrateJan2CalendarMeta } from "../lib/content/migrations/jan-02";
 
 const AUTO = process.argv.includes("--auto");
 const APPLY = AUTO || process.argv.includes("--apply");
@@ -1003,6 +1006,27 @@ async function day23RakshaBandhan(): Promise<number> {
   return changes.length;
 }
 
+/** January plan: exact-text edits to saved posts. Text that isn't there any more is reported, not guessed. */
+async function editSavedPosts(edits: Record<string, PostEdit[]>, summary: string): Promise<number> {
+  let total = 0;
+  for (const [slug, list] of Object.entries(edits)) {
+    const post = await Post.findOne({ slug }).lean();
+    if (!post) {
+      console.log(`  ! /blog/${slug}: NOT FOUND, its edits were skipped`);
+      continue;
+    }
+    const { next, changes, missed } = editPost(post, list);
+    report(`Post /blog/${slug}`, changes);
+    for (const text of missed) console.log(`  ! /blog/${slug}: TEXT NOT FOUND ONCE, skipped ${text}`);
+    total += changes.length;
+    if (APPLY && changes.length > 0) {
+      await record("post", String(post._id), post, summary);
+      await Post.updateOne({ _id: post._id }, { $set: next });
+    }
+  }
+  return total;
+}
+
 const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
   {
     id: "plan-day2-birthday-calendar",
@@ -1176,6 +1200,13 @@ const STEPS: { id: string; label: string; run: () => Promise<number> }[] = [
     id: "plan-day23-raksha-bandhan-2027",
     label: "Day 23: /blog/raksha-bandhan moves to 2027",
     run: day23RakshaBandhan,
+  },
+  {
+    id: "jan-02-titles-2027",
+    label: "Jan 2: 2026 to 2027 in titles and first lines",
+    run: async () =>
+      (await editSavedPosts(JAN2_POST_EDITS, "January plan, Jan 2: 2026 to 2027")) +
+      (await pageMeta(CAL_PATH, migrateJan2CalendarMeta, "January plan, Jan 2: 2026 to 2027")),
   },
 ];
 

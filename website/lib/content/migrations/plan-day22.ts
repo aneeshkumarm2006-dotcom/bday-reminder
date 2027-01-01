@@ -87,7 +87,7 @@ export const DAY22_BODY = [
   `<p>Read through this month and next. Buy the cards in one trip and order anything that has to be delivered. Make the check itself a repeating calendar event.</p>`,
   `<p>In January, add the people who arrived last year: a new partner, a baby, a coworker.</p>`,
   `<h3>5. A birthday calendar on the wall</h3>`,
-  `<p>Put it on the fridge door, where the whole house walks past. Print our <a href="/birthday-calendar-template">birthday calendar template</a> for month grids of 2026 and 2027, or the <a href="/birthday-tracker-printable">printable birthday tracker</a>, which fits 36 birthdays on one page.</p>`,
+  `<p>Put it on the fridge door, where the whole house walks past. Print our <a href="/birthday-calendar-template">birthday calendar template</a> for month grids of 2027 and 2028, or the <a href="/birthday-tracker-printable">printable birthday tracker</a>, which fits 36 birthdays on one page.</p>`,
   `<p>The month grids have to be filled in again each year. On the tracker, only the ages go out of date. Pair either one with method 1 or 2.</p>`,
   `<h3>6. Facebook's Birthdays page, as a backup</h3>`,
   `<p>It shows today's, recent and upcoming birthdays. On a computer, open Friends, then Birthdays. In the phone app, open Menu, then Birthdays. Friends who hide their day and month won't trigger a notification, and an aunt without an account isn't there at all. So when you see a date you care about, copy it to your own list. Here's how to get a <a href="/blog/facebook-birthday-reminders">birthday reminder in Facebook</a>.</p>`,

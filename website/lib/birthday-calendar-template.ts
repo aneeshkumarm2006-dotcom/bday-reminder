@@ -14,8 +14,8 @@ export type WeekStart = "sunday" | "monday";
 
 export const CALENDAR_MONTHS = LIST_MONTHS;
 
-/** The year in the plan's title tag, and the one after it. */
-export const CALENDAR_YEARS = [2026, 2027] as const;
+/** The year in the title tag, and the one after it. */
+export const CALENDAR_YEARS = [2027, 2028] as const;
 export type CalendarYear = (typeof CALENDAR_YEARS)[number];
 
 /** Lines under each month's grid for writing that month's birthdays. */

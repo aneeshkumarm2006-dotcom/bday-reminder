@@ -15,7 +15,7 @@ export const DAY16_SLUG = "google-calendar-birthday-reminders";
 export const DAY16_PATH = `/blog/${DAY16_SLUG}`;
 
 /** The plan's title tag (stored as the post's SEO title). 55 characters. */
-export const DAY16_TITLE = "How to Set Birthday Reminders in Google Calendar (2026)";
+export const DAY16_TITLE = "How to Set Birthday Reminders in Google Calendar (2027)";
 
 /** The keyword-led H1 (the post's title). */
 export const DAY16_H1 = "How to set a birthday reminder in Google Calendar";

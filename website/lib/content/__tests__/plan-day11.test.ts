@@ -32,7 +32,7 @@ const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 describe("Day 11: /birthday-calendar-template", () => {
   it("uses the plan's URL, title tag and keyword H1", () => {
     expect(CAL_PATH).toBe("/birthday-calendar-template");
-    expect(CAL_TITLE).toBe("Free Birthday Calendar Template: Printable by Month (2026)");
+    expect(CAL_TITLE).toBe("Free Birthday Calendar Template: Printable by Month (2027)");
     expect(CAL_TITLE.length).toBeLessThanOrEqual(60);
     expect(CAL_H1.toLowerCase()).toContain("birthday calendar template");
     expect(CAL_DESCRIPTION.length).toBeLessThanOrEqual(160);

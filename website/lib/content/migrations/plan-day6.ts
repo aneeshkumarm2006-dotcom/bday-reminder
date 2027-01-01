@@ -13,29 +13,29 @@ export const DAY6_OLD_SLUG = "the-best-birthday-reminder-apps-in-2025-honest-com
 export const DAY6_NEW_SLUG = "best-birthday-reminder-apps";
 export const DAY6_OLD_PATH = `/blog/${DAY6_OLD_SLUG}`;
 export const DAY6_NEW_PATH = `/blog/${DAY6_NEW_SLUG}`;
-export const DAY6_TITLE = "Best Birthday Reminder Apps: 7 Free Options Compared (2026)";
+export const DAY6_TITLE = "Best Birthday Reminder Apps: 7 Free Options Compared (2027)";
 
 /** Meta description (the post excerpt): 140 to 160 characters, contains the keyword. */
 export const DAY6_EXCERPT =
-  "Compare the best birthday reminder apps of 2026: 7 free options for iPhone and Android, with reminder types, widgets and who each app suits best.";
+  "Compare the best birthday reminder apps of 2027: 7 free options for iPhone and Android, with reminder types, widgets and who each app suits best.";
 
 const row = (cells: string[]) => `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
 
 /** The full post body. Marker sentence below makes the migration idempotent. */
 export const DAY6_BODY = [
   // Plan item 6: the winner is named in the first two sentences.
-  "<p>The best birthday reminder app for most people in 2026 is Birthday Reminders, which is free on the web and on iPhone and Android through our app, Circle the date. We built it, so weigh that, but it's the only one here that reminds you early, on the channel you check, with a message ready.</p>",
+  "<p>The best birthday reminder app for most people in 2027 is Birthday Reminders, which is free on the web and on iPhone and Android through our app, Circle the date. We built it, so weigh that, but it's the only one here that reminds you early, on the channel you check, with a message ready.</p>",
   "<p>We looked at seven free options and asked one question of each: will it stop you forgetting a birthday that matters? Here's how they compare.</p>",
   // Plan item 4: the at-a-glance table.
   "<h2>The 7 free birthday reminder apps at a glance</h2>",
   "<table><thead><tr><th>App</th><th>iPhone</th><th>Android</th><th>Free?</th><th>Reminder types</th><th>Best for</th></tr></thead><tbody>",
-  row(["Birthday Reminders (Circle the date)", "Yes", "Yes", "Yes, no ads", "Push, email, SMS, WhatsApp", "Families and friend groups"]),
+  row(["Birthday Reminders (Circle the date)", "Yes", "Yes", "Yes, no ads", "Push, email", "Families and friend groups"]),
   row(["Google Calendar", "Yes", "Yes", "Yes", "Push, email", "Google users"]),
   row(["Apple Calendar", "Yes", "No", "Yes", "Push", "The bare minimum on iPhone"]),
   row(["Outlook", "Yes", "Yes", "Yes", "Push, pop-up", "Work calendar people"]),
   row(["Facebook", "Yes", "Yes", "Yes", "Push, in-app", "Friends still on Facebook"]),
   row(["Todoist", "Yes", "Yes", "Free plan", "Task alerts", "To-do list fans"]),
-  row(["Any.do", "Yes", "Yes", "Free plan", "Task alerts", "Simple repeating lists"]),
+  row(["Any.do", "Yes", "Yes", "Free plan", "Task alerts", "One-off reminders (repeats are paid)"]),
   "</tbody></table>",
   // Plan item 5: the two platform H2s, word for word.
   "<h2>Best birthday reminder app for Android</h2>",

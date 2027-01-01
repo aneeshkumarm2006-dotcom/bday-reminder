@@ -16,9 +16,9 @@ import { partsText, type CopySection } from "./birthday-countdown-page";
 export const CAL_SLUG = "birthday-calendar-template";
 export const CAL_PATH = `/${CAL_SLUG}`;
 
-export const CAL_TITLE = "Free Birthday Calendar Template: Printable by Month (2026)";
+export const CAL_TITLE = "Free Birthday Calendar Template: Printable by Month (2027)";
 export const CAL_DESCRIPTION =
-  "A free birthday calendar template with one month per page. Print it, save it as a PDF, or download it for Word or Excel. 2026 and 2027, no sign-up.";
+  "A free birthday calendar template with one month per page. Print it, save it as a PDF, or download it for Word or Excel. 2027 and 2028, no sign-up.";
 export const CAL_KEYWORDS = [
   "birthday calendar template free",
   "printable birthday calendar template",
@@ -81,7 +81,7 @@ export const CAL_SECTIONS: CopySection[] = [
     heading: "Two quick examples",
     paragraphs: [
       [
-        "Say your sister was born on March 14. Find the 14 on the March page and write her name in that square. A friend born on February 29 needs a decision, because 2026 and 2027 have no February 29. Most people write the name on February 28 or March 1.",
+        "Say your sister was born on March 14. Find the 14 on the March page and write her name in that square. A friend born on February 29 has a square in 2028 but not in 2027. For 2027, use February 28 or March 1, whichever they celebrate.",
       ],
     ],
   },

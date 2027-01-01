@@ -15,7 +15,7 @@ export const DAY17_SLUG = "facebook-birthday-reminders";
 export const DAY17_PATH = `/blog/${DAY17_SLUG}`;
 
 /** The plan's title tag (stored as the post's SEO title). 55 characters. */
-export const DAY17_TITLE = "Facebook Birthday Reminders: How to Turn Them On (2026)";
+export const DAY17_TITLE = "Facebook Birthday Reminders: How to Turn Them On (2027)";
 
 /** The keyword-led H1 (the post's title). */
 export const DAY17_H1 = "How to get a birthday reminder in Facebook";

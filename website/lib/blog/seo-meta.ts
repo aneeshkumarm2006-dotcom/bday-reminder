@@ -46,8 +46,8 @@ const DANGLING = /[\s,;:.–—\-|/&]+$/;
 export const PLAN_EXACT_TITLES: ReadonlySet<string> = new Set([
   "What Is a Half Birthday? Meaning, How to Find It + 20 Ideas",
   "How to Add Birthdays to iPhone Calendar (and Get Reminders)",
-  "How to Set Birthday Reminders in Google Calendar (2026)",
-  "Facebook Birthday Reminders: How to Turn Them On (2026)",
+  "How to Set Birthday Reminders in Google Calendar (2027)",
+  "Facebook Birthday Reminders: How to Turn Them On (2027)",
   "How to Do a Birthday Countdown on Instagram and Snapchat",
   "Birthday Countdown Ideas: 25 Fun Ways to Count Down",
   "Birthday Reminder Messages: 40 Texts and Emails to Send",

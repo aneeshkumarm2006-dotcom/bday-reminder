@@ -26,7 +26,7 @@ describe("Day 6: best birthday reminder apps post", () => {
 
   it("meets the plan", () => {
     expect(next.title).toBe(DAY6_TITLE);
-    expect(next.metaTitle).toBe("Best Birthday Reminder Apps: 7 Free Options Compared (2026)");
+    expect(next.metaTitle).toBe("Best Birthday Reminder Apps: 7 Free Options Compared (2027)");
     expect(DAY6_TITLE.length).toBeLessThan(65);
     expect(text).not.toMatch(/\b2025\b/);
     // Keyword in the first sentence; winner named in the first two sentences.
