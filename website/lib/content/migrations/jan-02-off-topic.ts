@@ -3,7 +3,8 @@
  *
  * A post stays if it gets clicks from Google, or ranks on page 1 or 2 for a
  * real search (its own full title doesn't count), or has a link from another
- * site. Numbers per post are in the plan's jan-02-off-topic.md. Nothing is
+ * site. A close call stays (the pink flowers post: page 1 on average, no clicks
+ * yet). Numbers per post are in the plan's jan-02-off-topic.md. Nothing is
  * deleted: a retired post goes back to draft with a revision, so it can be
  * published again from /seoteam.
  */
@@ -16,7 +17,6 @@ export const JAN2_RETIRED: Record<string, string | null> = {
   "sympathy-messages-150-heartfelt-messages-for-every-relationship-and-situation": null,
   "tulips-meaning-colors-and-the-complete-care-guide": null,
   "thanksgiving-invitation-ideas-to-bring-family-and-friends-together": null,
-  "10-beautiful-pink-flowers-that-add-color-to-every-celebration": null,
   "types-of-flowers-35-popular-flowers-and-their-meanings-for-every-birthday-occasi": null,
   "the-most-beautiful-flowers-and-their-meanings-a-guide-to-choosing-the-perfect-bi": null,
   "thanksgiving-day": null,

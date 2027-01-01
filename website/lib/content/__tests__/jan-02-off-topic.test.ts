@@ -4,11 +4,16 @@ import nextConfig from "../../../next.config";
 import { JAN2_KEEP_SLUG, JAN2_RETIRED } from "../migrations/jan-02-off-topic";
 
 describe("Jan 2: off-topic posts", () => {
-  it("keeps the post with clicks and the two the plan wants to keep", () => {
-    for (const slug of [JAN2_KEEP_SLUG, "raksha-bandhan", "how-do-roman-numerals-work"]) {
+  it("keeps the post with clicks, the close call and the two the plan wants to keep", () => {
+    for (const slug of [
+      JAN2_KEEP_SLUG,
+      "10-beautiful-pink-flowers-that-add-color-to-every-celebration",
+      "raksha-bandhan",
+      "how-do-roman-numerals-work",
+    ]) {
       expect(slug in JAN2_RETIRED, slug).toBe(false);
     }
-    expect(Object.keys(JAN2_RETIRED)).toHaveLength(10);
+    expect(Object.keys(JAN2_RETIRED)).toHaveLength(9);
   });
 
   it("answers a 301 from next.config for every retired post that has a target", async () => {
